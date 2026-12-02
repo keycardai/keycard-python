@@ -40,6 +40,12 @@ class TestResources:
             application_id="application_id",
             application_type="native",
             credential_lifetime_seconds=60,
+            credential_placement={
+                "in": "header",
+                "name": "name",
+                "type": "keycard-api-key",
+                "scheme_parameter": "scheme_parameter",
+            },
             credential_provider_id="credential_provider_id",
             description="description",
             metadata={
@@ -171,6 +177,12 @@ class TestResources:
             application_id="application_id",
             application_type="native",
             credential_lifetime_seconds=60,
+            credential_placement={
+                "in": "header",
+                "name": "name",
+                "type": "keycard-api-key",
+                "scheme_parameter": "scheme_parameter",
+            },
             credential_provider_id="credential_provider_id",
             description="description",
             identifier="x",
@@ -372,6 +384,12 @@ class TestAsyncResources:
             application_id="application_id",
             application_type="native",
             credential_lifetime_seconds=60,
+            credential_placement={
+                "in": "header",
+                "name": "name",
+                "type": "keycard-api-key",
+                "scheme_parameter": "scheme_parameter",
+            },
             credential_provider_id="credential_provider_id",
             description="description",
             metadata={
@@ -503,6 +521,12 @@ class TestAsyncResources:
             application_id="application_id",
             application_type="native",
             credential_lifetime_seconds=60,
+            credential_placement={
+                "in": "header",
+                "name": "name",
+                "type": "keycard-api-key",
+                "scheme_parameter": "scheme_parameter",
+            },
             credential_provider_id="credential_provider_id",
             description="description",
             identifier="x",

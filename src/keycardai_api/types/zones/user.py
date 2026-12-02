@@ -191,9 +191,11 @@ class User(BaseModel):
 
     credentials: Optional[List[Credential]] = None
     """
-    Authentication credentials for this user, each carrying its identity provider
-    for federation credentials. Populated only when `expand[]=credentials` is set on
-    the listing endpoint.
+    Deprecated: read a user's credentials from
+    `GET /zones/{zoneId}/users/{id}/credentials` instead. Authentication credentials
+    for this user. Returned by the list and single-user GET endpoints when
+    `expand[]=credentials` or `expand[]=credentials.provider` is set. The latter
+    also inlines the identity provider on federation credentials when available.
     """
 
     grant_count: Optional[int] = None

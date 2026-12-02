@@ -28,7 +28,13 @@ class DelegatedGrantListParams(TypedDict, total=False):
     """Filter by resource ID"""
 
     sort: str
-    """Comma-separated sort fields. Prefix with - for descending. Allowed: created_at"""
+    """Comma-separated sort fields.
+
+    Prefix with - for descending. Allowed: created_at, status. Defaults to
+    -created_at. status sorts active, expired, then revoked (-status reverses this
+    order). Use status,-created_at to group active grants first with newest first
+    within each status.
+    """
 
     status: Literal["active", "expired", "revoked"]
 
