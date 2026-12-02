@@ -155,7 +155,10 @@ class DelegatedGrantsResource(SyncAPIResource):
 
           resource_id: Filter by resource ID
 
-          sort: Comma-separated sort fields. Prefix with - for descending. Allowed: created_at
+          sort: Comma-separated sort fields. Prefix with - for descending. Allowed: created_at,
+              status. Defaults to -created_at. status sorts active, expired, then revoked
+              (-status reverses this order). Use status,-created_at to group active grants
+              first with newest first within each status.
 
           user_id: Filter by user ID
 
@@ -365,7 +368,10 @@ class AsyncDelegatedGrantsResource(AsyncAPIResource):
 
           resource_id: Filter by resource ID
 
-          sort: Comma-separated sort fields. Prefix with - for descending. Allowed: created_at
+          sort: Comma-separated sort fields. Prefix with - for descending. Allowed: created_at,
+              status. Defaults to -created_at. status sorts active, expired, then revoked
+              (-status reverses this order). Use status,-created_at to group active grants
+              first with newest first within each status.
 
           user_id: Filter by user ID
 

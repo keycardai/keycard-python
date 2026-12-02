@@ -2,13 +2,20 @@
 
 from __future__ import annotations
 
-from typing import Optional
-from typing_extensions import Literal, Required, TypedDict
+from typing import Union, Optional
+from typing_extensions import Literal, Required, TypeAlias, TypedDict
 
 from ..._types import SequenceNotStr
 from .metadata_param import MetadataParam
 
-__all__ = ["ResourceCreateParams"]
+__all__ = [
+    "ResourceCreateParams",
+    "CredentialPlacement",
+    "CredentialPlacementIamResourceAPIKeyPlacement",
+    "CredentialPlacementIamResourcePasswordPlacement",
+    "CredentialPlacementIamResourcePasswordPlacementPassword",
+    "CredentialPlacementIamResourcePasswordPlacementUsername",
+]
 
 
 class ResourceCreateParams(TypedDict, total=False):
@@ -41,6 +48,15 @@ class ResourceCreateParams(TypedDict, total=False):
     When set, overrides the default credential lifetime for this resource.
     """
 
+    credential_placement: CredentialPlacement
+    """
+    How the resource's API takes a vault credential that cannot go out as `Bearer`
+    or `Basic`. `type` is `keycard-api-key` for an API key or `keycard-password` for
+    a username and password. Token exchange reads it only when the resource's
+    credential provider has type `keycard-vault`. Without it, the credential
+    provider or the vault secret's type decides the token type.
+    """
+
     credential_provider_id: str
     """ID of the credential provider to associate with the resource"""
 
@@ -62,3 +78,131 @@ class ResourceCreateParams(TypedDict, total=False):
 
     scopes: SequenceNotStr[str]
     """Scopes supported by the resource"""
+
+
+_CredentialPlacementIamResourceAPIKeyPlacementReservedKeywords = TypedDict(
+    "_CredentialPlacementIamResourceAPIKeyPlacementReservedKeywords",
+    {
+        "in": Literal["header", "query", "cookie", "scheme"],
+    },
+    total=False,
+)
+
+
+class CredentialPlacementIamResourceAPIKeyPlacement(
+    _CredentialPlacementIamResourceAPIKeyPlacementReservedKeywords, total=False
+):
+    """How a client presents an API key.
+
+    Token exchange returns it as `method` with the `Keycard-API-Key` token type, and leaves out `type`. A request with any other member fails with a 400.
+    """
+
+    name: Required[str]
+    """
+    The name of the header, query parameter, cookie or authentication scheme, as an
+    RFC 9110 `token` (§5.6.2): letters, digits and the symbols ! # $ % & ' \\** + - .
+    ^ \\__ | ~ and the backtick. Header names (RFC 9110 §5.1), authentication schemes
+    (§11.1) and cookie names (RFC 6265 §4.1.1) are tokens by definition. A query
+    parameter name has no grammar of its own (RFC 3986 §3.4), so IAM holds it to the
+    same set. Clients percent-encode it like any query parameter name. With
+    `in: header`, it cannot be a header the client or a proxy sets itself: a
+    forbidden request header of the Fetch standard, such as `Host`,
+    `Content-Length`, `Cookie` or `Origin`, or a name starting `Proxy-` or `Sec-`,
+    nor `Forwarded` or a name starting `X-Forwarded-`. Names match in any case.
+    """
+
+    type: Required[Literal["keycard-api-key"]]
+    """Token exchange issues the key as `Keycard-API-Key`."""
+
+    scheme_parameter: str
+    """
+    Only with `in: scheme`: the parameter that holds the key, sent as
+    `Authorization: <name> <scheme_parameter>=<key>`. An authentication parameter
+    name, so an RFC 9110 `token` (§11.2).
+    """
+
+
+_CredentialPlacementIamResourcePasswordPlacementPasswordReservedKeywords = TypedDict(
+    "_CredentialPlacementIamResourcePasswordPlacementPasswordReservedKeywords",
+    {
+        "in": Literal["header", "query"],
+    },
+    total=False,
+)
+
+
+class CredentialPlacementIamResourcePasswordPlacementPassword(
+    _CredentialPlacementIamResourcePasswordPlacementPasswordReservedKeywords, total=False
+):
+    """Where a client presents one value of a username and password.
+
+    A request with any other member fails with a 400.
+    """
+
+    name: Required[str]
+    """The name of the header or query parameter, as an RFC 9110 `token` (§5.6.2).
+
+    Header names are tokens by definition (§5.1). A query parameter name has no
+    grammar of its own (RFC 3986 §3.4), so IAM holds it to the same set. Clients
+    percent-encode it like any query parameter name. With `in: header`, it cannot be
+    a header the client or a proxy sets itself: a forbidden request header of the
+    Fetch standard, such as `Host`, `Content-Length`, `Cookie` or `Origin`, or a
+    name starting `Proxy-` or `Sec-`, nor `Forwarded` or a name starting
+    `X-Forwarded-`. Names match in any case.
+    """
+
+
+_CredentialPlacementIamResourcePasswordPlacementUsernameReservedKeywords = TypedDict(
+    "_CredentialPlacementIamResourcePasswordPlacementUsernameReservedKeywords",
+    {
+        "in": Literal["header", "query"],
+    },
+    total=False,
+)
+
+
+class CredentialPlacementIamResourcePasswordPlacementUsername(
+    _CredentialPlacementIamResourcePasswordPlacementUsernameReservedKeywords, total=False
+):
+    """Where a client presents one value of a username and password.
+
+    A request with any other member fails with a 400.
+    """
+
+    name: Required[str]
+    """The name of the header or query parameter, as an RFC 9110 `token` (§5.6.2).
+
+    Header names are tokens by definition (§5.1). A query parameter name has no
+    grammar of its own (RFC 3986 §3.4), so IAM holds it to the same set. Clients
+    percent-encode it like any query parameter name. With `in: header`, it cannot be
+    a header the client or a proxy sets itself: a forbidden request header of the
+    Fetch standard, such as `Host`, `Content-Length`, `Cookie` or `Origin`, or a
+    name starting `Proxy-` or `Sec-`, nor `Forwarded` or a name starting
+    `X-Forwarded-`. Names match in any case.
+    """
+
+
+class CredentialPlacementIamResourcePasswordPlacement(TypedDict, total=False):
+    """
+    How a client presents each value of a username and password, such as a client ID and secret. Token exchange returns it as `method` with the `Keycard-Password` token type, and leaves out `type`. The two values must not share an `in` and a `name`, ignoring case in `name`. A request with any other member fails with a 400.
+    """
+
+    password: Required[CredentialPlacementIamResourcePasswordPlacementPassword]
+    """Where a client presents one value of a username and password.
+
+    A request with any other member fails with a 400.
+    """
+
+    type: Required[Literal["keycard-password"]]
+    """Token exchange issues the username and password as `Keycard-Password`."""
+
+    username: Required[CredentialPlacementIamResourcePasswordPlacementUsername]
+    """Where a client presents one value of a username and password.
+
+    A request with any other member fails with a 400.
+    """
+
+
+CredentialPlacement: TypeAlias = Union[
+    CredentialPlacementIamResourceAPIKeyPlacement, CredentialPlacementIamResourcePasswordPlacement
+]
