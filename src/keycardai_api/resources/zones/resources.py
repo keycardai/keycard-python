@@ -61,6 +61,7 @@ class ResourcesResource(SyncAPIResource):
         application_id: str | Omit = omit,
         application_type: Literal["native", "web"] | Omit = omit,
         credential_lifetime_seconds: int | Omit = omit,
+        credential_placement: resource_create_params.CredentialPlacement | Omit = omit,
         credential_provider_id: str | Omit = omit,
         description: Optional[str] | Omit = omit,
         metadata: MetadataParam | Omit = omit,
@@ -92,6 +93,12 @@ class ResourcesResource(SyncAPIResource):
 
           credential_lifetime_seconds: Credential lifetime override in seconds. When set, overrides the default
               credential lifetime for this resource.
+
+          credential_placement: How the resource's API takes a vault credential that cannot go out as `Bearer`
+              or `Basic`. `type` is `keycard-api-key` for an API key or `keycard-password` for
+              a username and password. Token exchange reads it only when the resource's
+              credential provider has type `keycard-vault`. Without it, the credential
+              provider or the vault secret's type decides the token type.
 
           credential_provider_id: ID of the credential provider to associate with the resource
 
@@ -125,6 +132,7 @@ class ResourcesResource(SyncAPIResource):
                     "application_id": application_id,
                     "application_type": application_type,
                     "credential_lifetime_seconds": credential_lifetime_seconds,
+                    "credential_placement": credential_placement,
                     "credential_provider_id": credential_provider_id,
                     "description": description,
                     "metadata": metadata,
@@ -190,6 +198,7 @@ class ResourcesResource(SyncAPIResource):
         application_id: Optional[str] | Omit = omit,
         application_type: Literal["native", "web"] | Omit = omit,
         credential_lifetime_seconds: Optional[int] | Omit = omit,
+        credential_placement: Optional[resource_update_params.CredentialPlacement] | Omit = omit,
         credential_provider_id: Optional[str] | Omit = omit,
         description: Optional[str] | Omit = omit,
         identifier: str | Omit = omit,
@@ -216,6 +225,12 @@ class ResourcesResource(SyncAPIResource):
 
           credential_lifetime_seconds: Credential lifetime override in seconds. Set to null to clear the override and
               use the default.
+
+          credential_placement: How the resource's API takes a vault credential that cannot go out as `Bearer`
+              or `Basic`. `type` is `keycard-api-key` for an API key or `keycard-password` for
+              a username and password. Token exchange reads it only when the resource's
+              credential provider has type `keycard-vault`. Without it, the credential
+              provider or the vault secret's type decides the token type.
 
           credential_provider_id: ID of the credential provider to associate with the resource (set to null to
               unset)
@@ -255,6 +270,7 @@ class ResourcesResource(SyncAPIResource):
                     "application_id": application_id,
                     "application_type": application_type,
                     "credential_lifetime_seconds": credential_lifetime_seconds,
+                    "credential_placement": credential_placement,
                     "credential_provider_id": credential_provider_id,
                     "description": description,
                     "identifier": identifier,
@@ -459,6 +475,7 @@ class AsyncResourcesResource(AsyncAPIResource):
         application_id: str | Omit = omit,
         application_type: Literal["native", "web"] | Omit = omit,
         credential_lifetime_seconds: int | Omit = omit,
+        credential_placement: resource_create_params.CredentialPlacement | Omit = omit,
         credential_provider_id: str | Omit = omit,
         description: Optional[str] | Omit = omit,
         metadata: MetadataParam | Omit = omit,
@@ -490,6 +507,12 @@ class AsyncResourcesResource(AsyncAPIResource):
 
           credential_lifetime_seconds: Credential lifetime override in seconds. When set, overrides the default
               credential lifetime for this resource.
+
+          credential_placement: How the resource's API takes a vault credential that cannot go out as `Bearer`
+              or `Basic`. `type` is `keycard-api-key` for an API key or `keycard-password` for
+              a username and password. Token exchange reads it only when the resource's
+              credential provider has type `keycard-vault`. Without it, the credential
+              provider or the vault secret's type decides the token type.
 
           credential_provider_id: ID of the credential provider to associate with the resource
 
@@ -523,6 +546,7 @@ class AsyncResourcesResource(AsyncAPIResource):
                     "application_id": application_id,
                     "application_type": application_type,
                     "credential_lifetime_seconds": credential_lifetime_seconds,
+                    "credential_placement": credential_placement,
                     "credential_provider_id": credential_provider_id,
                     "description": description,
                     "metadata": metadata,
@@ -588,6 +612,7 @@ class AsyncResourcesResource(AsyncAPIResource):
         application_id: Optional[str] | Omit = omit,
         application_type: Literal["native", "web"] | Omit = omit,
         credential_lifetime_seconds: Optional[int] | Omit = omit,
+        credential_placement: Optional[resource_update_params.CredentialPlacement] | Omit = omit,
         credential_provider_id: Optional[str] | Omit = omit,
         description: Optional[str] | Omit = omit,
         identifier: str | Omit = omit,
@@ -614,6 +639,12 @@ class AsyncResourcesResource(AsyncAPIResource):
 
           credential_lifetime_seconds: Credential lifetime override in seconds. Set to null to clear the override and
               use the default.
+
+          credential_placement: How the resource's API takes a vault credential that cannot go out as `Bearer`
+              or `Basic`. `type` is `keycard-api-key` for an API key or `keycard-password` for
+              a username and password. Token exchange reads it only when the resource's
+              credential provider has type `keycard-vault`. Without it, the credential
+              provider or the vault secret's type decides the token type.
 
           credential_provider_id: ID of the credential provider to associate with the resource (set to null to
               unset)
@@ -653,6 +684,7 @@ class AsyncResourcesResource(AsyncAPIResource):
                     "application_id": application_id,
                     "application_type": application_type,
                     "credential_lifetime_seconds": credential_lifetime_seconds,
+                    "credential_placement": credential_placement,
                     "credential_provider_id": credential_provider_id,
                     "description": description,
                     "identifier": identifier,
