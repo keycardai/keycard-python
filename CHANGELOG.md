@@ -1,5 +1,31 @@
 # Changelog
 
+## [0.19.0](https://github.com/keycardai/keycard-python/compare/v0.18.0...v0.19.0) (2026-12-04)
+
+
+### ⚠ BREAKING CHANGES
+
+* drop Python 3.9 support ([#49](https://github.com/keycardai/keycard-python/issues/49))
+
+### Features
+
+* **ID-604:** filter[dependency_of_application_id][ne] on list resources ([#38](https://github.com/keycardai/keycard-python/issues/38)) ([2f5513d](https://github.com/keycardai/keycard-python/commit/2f5513db7c3fc23ab6ea78928e66235ba22b5b3d))
+* **pdp:** send expand[] / query[] on policy list and get params (CX-1590) ([#40](https://github.com/keycardai/keycard-python/issues/40)) ([ed29daf](https://github.com/keycardai/keycard-python/commit/ed29daf70ea3baaa938558b4c506c0ad3ce522e1))
+
+
+### Chores
+
+* add CODEOWNERS ([#43](https://github.com/keycardai/keycard-python/issues/43)) ([1f0e330](https://github.com/keycardai/keycard-python/commit/1f0e3306b8c890234eb20fcaa2b064d66d379fb3))
+* drop Python 3.9 support ([#49](https://github.com/keycardai/keycard-python/issues/49)) ([36a3bf6](https://github.com/keycardai/keycard-python/commit/36a3bf6f9fa17a5b9f4f8f1e32153e60c713fbc1))
+* record Stainless generation base for stlc tracking ([#45](https://github.com/keycardai/keycard-python/issues/45)) ([41ace0e](https://github.com/keycardai/keycard-python/commit/41ace0ed9aaf38128156e85ee71f8d5a4af7c6e4))
+* **stainless:** refresh openapi.yml from api/openapi.yaml ([#36](https://github.com/keycardai/keycard-python/issues/36)) ([369f21d](https://github.com/keycardai/keycard-python/commit/369f21d94e3348594731cd4b94fa77466abbd477))
+
+
+### Build System
+
+* **deps:** bump aiohttp, multidict and idna for security fixes ([#52](https://github.com/keycardai/keycard-python/issues/52)) ([e5ad00f](https://github.com/keycardai/keycard-python/commit/e5ad00fd8a7f4844fe70098cf069dfba3ec943ef))
+* **deps:** bump certifi from 2026.1.4 to 2026.10.18 ([#46](https://github.com/keycardai/keycard-python/issues/46)) ([e8ec437](https://github.com/keycardai/keycard-python/commit/e8ec43766b8f501d682e82b6d0e6edb591dcf3dc))
+
 ## [0.18.0](https://github.com/keycardai/keycard-python/compare/v0.17.0...v0.18.0) (2026-09-22)
 
 
