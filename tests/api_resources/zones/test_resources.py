@@ -48,6 +48,7 @@ class TestResources:
             },
             credential_provider_id="credential_provider_id",
             description="description",
+            jwt_typ="at+jwt",
             metadata={
                 "docs_url": "https://example.com",
                 "icon_url": "https://example.com",
@@ -186,6 +187,7 @@ class TestResources:
             credential_provider_id="credential_provider_id",
             description="description",
             identifier="x",
+            jwt_typ="at+jwt",
             metadata={
                 "docs_url": "https://example.com",
                 "icon_url": "https://example.com",
@@ -392,6 +394,7 @@ class TestAsyncResources:
             },
             credential_provider_id="credential_provider_id",
             description="description",
+            jwt_typ="at+jwt",
             metadata={
                 "docs_url": "https://example.com",
                 "icon_url": "https://example.com",
@@ -530,6 +533,7 @@ class TestAsyncResources:
             credential_provider_id="credential_provider_id",
             description="description",
             identifier="x",
+            jwt_typ="at+jwt",
             metadata={
                 "docs_url": "https://example.com",
                 "icon_url": "https://example.com",

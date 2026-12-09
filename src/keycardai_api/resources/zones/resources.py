@@ -64,6 +64,7 @@ class ResourcesResource(SyncAPIResource):
         credential_placement: resource_create_params.CredentialPlacement | Omit = omit,
         credential_provider_id: str | Omit = omit,
         description: Optional[str] | Omit = omit,
+        jwt_typ: Optional[Literal["at+jwt", "JWT"]] | Omit = omit,
         metadata: MetadataParam | Omit = omit,
         prefix: bool | Omit = omit,
         scopes: SequenceNotStr[str] | Omit = omit,
@@ -105,6 +106,9 @@ class ResourcesResource(SyncAPIResource):
           description: Human-readable description. Must not contain HTML tags (e.g. `<script>`,
               `<div>`) or control characters.
 
+          jwt_typ: JWT header type for credentials minted by the zone issuer. Null uses the default
+              (at+jwt).
+
           metadata: Entity metadata
 
           prefix: When true, the resource identifier is treated as a URI prefix and protects all
@@ -135,6 +139,7 @@ class ResourcesResource(SyncAPIResource):
                     "credential_placement": credential_placement,
                     "credential_provider_id": credential_provider_id,
                     "description": description,
+                    "jwt_typ": jwt_typ,
                     "metadata": metadata,
                     "prefix": prefix,
                     "scopes": scopes,
@@ -202,6 +207,7 @@ class ResourcesResource(SyncAPIResource):
         credential_provider_id: Optional[str] | Omit = omit,
         description: Optional[str] | Omit = omit,
         identifier: str | Omit = omit,
+        jwt_typ: Optional[Literal["at+jwt", "JWT"]] | Omit = omit,
         metadata: Optional[MetadataUpdateParam] | Omit = omit,
         name: str | Omit = omit,
         prefix: bool | Omit = omit,
@@ -241,6 +247,9 @@ class ResourcesResource(SyncAPIResource):
           identifier: User specified identifier, unique within the zone. Must not contain HTML tags
               (e.g. `<script>`, `<div>`) or control characters.
 
+          jwt_typ: JWT header type for credentials minted by the zone issuer. Null uses the default
+              (at+jwt).
+
           metadata: Entity metadata (set to null or {} to remove metadata)
 
           name: Human-readable name. Must not contain HTML tags (e.g. `<script>`, `<div>`) or
@@ -274,6 +283,7 @@ class ResourcesResource(SyncAPIResource):
                     "credential_provider_id": credential_provider_id,
                     "description": description,
                     "identifier": identifier,
+                    "jwt_typ": jwt_typ,
                     "metadata": metadata,
                     "name": name,
                     "prefix": prefix,
@@ -478,6 +488,7 @@ class AsyncResourcesResource(AsyncAPIResource):
         credential_placement: resource_create_params.CredentialPlacement | Omit = omit,
         credential_provider_id: str | Omit = omit,
         description: Optional[str] | Omit = omit,
+        jwt_typ: Optional[Literal["at+jwt", "JWT"]] | Omit = omit,
         metadata: MetadataParam | Omit = omit,
         prefix: bool | Omit = omit,
         scopes: SequenceNotStr[str] | Omit = omit,
@@ -519,6 +530,9 @@ class AsyncResourcesResource(AsyncAPIResource):
           description: Human-readable description. Must not contain HTML tags (e.g. `<script>`,
               `<div>`) or control characters.
 
+          jwt_typ: JWT header type for credentials minted by the zone issuer. Null uses the default
+              (at+jwt).
+
           metadata: Entity metadata
 
           prefix: When true, the resource identifier is treated as a URI prefix and protects all
@@ -549,6 +563,7 @@ class AsyncResourcesResource(AsyncAPIResource):
                     "credential_placement": credential_placement,
                     "credential_provider_id": credential_provider_id,
                     "description": description,
+                    "jwt_typ": jwt_typ,
                     "metadata": metadata,
                     "prefix": prefix,
                     "scopes": scopes,
@@ -616,6 +631,7 @@ class AsyncResourcesResource(AsyncAPIResource):
         credential_provider_id: Optional[str] | Omit = omit,
         description: Optional[str] | Omit = omit,
         identifier: str | Omit = omit,
+        jwt_typ: Optional[Literal["at+jwt", "JWT"]] | Omit = omit,
         metadata: Optional[MetadataUpdateParam] | Omit = omit,
         name: str | Omit = omit,
         prefix: bool | Omit = omit,
@@ -655,6 +671,9 @@ class AsyncResourcesResource(AsyncAPIResource):
           identifier: User specified identifier, unique within the zone. Must not contain HTML tags
               (e.g. `<script>`, `<div>`) or control characters.
 
+          jwt_typ: JWT header type for credentials minted by the zone issuer. Null uses the default
+              (at+jwt).
+
           metadata: Entity metadata (set to null or {} to remove metadata)
 
           name: Human-readable name. Must not contain HTML tags (e.g. `<script>`, `<div>`) or
@@ -688,6 +707,7 @@ class AsyncResourcesResource(AsyncAPIResource):
                     "credential_provider_id": credential_provider_id,
                     "description": description,
                     "identifier": identifier,
+                    "jwt_typ": jwt_typ,
                     "metadata": metadata,
                     "name": name,
                     "prefix": prefix,

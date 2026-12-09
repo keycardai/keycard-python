@@ -164,6 +164,12 @@ class Resource(BaseModel):
     identifier: str
     """User specified identifier, unique within the zone"""
 
+    jwt_typ: Optional[Literal["at+jwt", "JWT"]] = None
+    """JWT header type for credentials minted by the zone issuer.
+
+    Null uses the default (at+jwt).
+    """
+
     name: str
     """Human-readable name"""
 

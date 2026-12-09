@@ -66,6 +66,12 @@ class ResourceUpdateParams(TypedDict, total=False):
     Must not contain HTML tags (e.g. `<script>`, `<div>`) or control characters.
     """
 
+    jwt_typ: Optional[Literal["at+jwt", "JWT"]]
+    """JWT header type for credentials minted by the zone issuer.
+
+    Null uses the default (at+jwt).
+    """
+
     metadata: Optional[MetadataUpdateParam]
     """Entity metadata (set to null or {} to remove metadata)"""
 
