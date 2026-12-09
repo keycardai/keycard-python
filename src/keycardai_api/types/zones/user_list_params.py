@@ -71,10 +71,27 @@ class UserListParams(TypedDict, total=False):
     filter_issuer: Annotated[Union[str, SequenceNotStr[str]], PropertyInfo(alias="filter[issuer]")]
     """Filter by exact `issuer`. Repeatable; OR'd across values."""
 
-    filter_role: Annotated[Union[str, SequenceNotStr[str]], PropertyInfo(alias="filter[role]")]
-    """Restrict to users directly granted this role (by role identifier).
+    filter_role_scope: Annotated[Literal["unscoped", "scoped"], PropertyInfo(alias="filter[role_scope]")]
+    """
+    Restricts `filter[role]` and `filter[role][ne]` by grant scope: `unscoped`
+    matches only unscoped (zone/org-wide) grants; `scoped` matches only scoped
+    grants. Omit to match both. Requires `filter[role]` or `filter[role][ne]`.
+    """
 
-    Repeatable, max 100; OR'd across values. Group-inherited grants do not match.
+    filter_role: Annotated[Union[str, SequenceNotStr[str]], PropertyInfo(alias="filter[role]")]
+    """Restrict to users granted this role (by role identifier).
+
+    Repeatable, max 100; OR'd across values. Matches direct grants by default; pass
+    `role_source=group` or `role_source=all` to include group-inherited grants, and
+    `filter[role_scope]` to restrict by grant scope.
+    """
+
+    filter_role_ne: Annotated[Union[str, SequenceNotStr[str]], PropertyInfo(alias="filter[role][ne]")]
+    """Exclude users granted this role (by role identifier).
+
+    Repeatable, max 100; excludes users matching any listed role. Uses the same
+    `role_source` and `filter[role_scope]` rules as `filter[role]` so
+    `filter[role]=X` and `filter[role][ne]=X` are exact complements.
     """
 
     filter_subject: Annotated[Union[str, SequenceNotStr[str]], PropertyInfo(alias="filter[subject]")]
@@ -94,9 +111,11 @@ class UserListParams(TypedDict, total=False):
 
     role_source: Literal["user", "group", "all"]
     """
-    Selects which grants `expand[]=role-assignments` returns, tagging each with
-    `source`: `user` (direct only, the default), `group` (group-inherited only), or
-    `all` (both direct and group-inherited). Requires `expand[]=role-assignments`.
+    Selects which grants `expand[]=role-assignments` returns (tagging each with
+    `source`) and which grants `filter[role]` and `filter[role][ne]` match: `user`
+    (direct only, the default), `group` (group-inherited only), or `all` (both
+    direct and group-inherited). Requires `expand[]=role-assignments`,
+    `filter[role]`, or `filter[role][ne]`.
     """
 
     sort: str

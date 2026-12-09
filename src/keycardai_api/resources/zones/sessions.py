@@ -98,7 +98,9 @@ class SessionsResource(SyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> Session:
         """
-        Revokes an active session
+        Revokes the target and its federated descendants if their stored status is
+        active, even after effective expiry. Other stored-active descendants are revoked
+        if live or marked expired if not.
 
         Args:
           extra_headers: Send extra headers
@@ -217,9 +219,10 @@ class SessionsResource(SyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> None:
         """
-        Revokes a session and all its child sessions, including nested descendants,
-        without deleting their stored records. Revoking an already-revoked session is
-        idempotent and returns 204 No Content.
+        Revokes the target and its federated descendants if their stored status is
+        active, even after effective expiry. Other stored-active descendants are revoked
+        if live or marked expired if not. Returns 204 even if the target was already
+        revoked or marked expired.
 
         Args:
           extra_headers: Send extra headers
@@ -317,7 +320,9 @@ class AsyncSessionsResource(AsyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> Session:
         """
-        Revokes an active session
+        Revokes the target and its federated descendants if their stored status is
+        active, even after effective expiry. Other stored-active descendants are revoked
+        if live or marked expired if not.
 
         Args:
           extra_headers: Send extra headers
@@ -436,9 +441,10 @@ class AsyncSessionsResource(AsyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> None:
         """
-        Revokes a session and all its child sessions, including nested descendants,
-        without deleting their stored records. Revoking an already-revoked session is
-        idempotent and returns 204 No Content.
+        Revokes the target and its federated descendants if their stored status is
+        active, even after effective expiry. Other stored-active descendants are revoked
+        if live or marked expired if not. Returns 204 even if the target was already
+        revoked or marked expired.
 
         Args:
           extra_headers: Send extra headers

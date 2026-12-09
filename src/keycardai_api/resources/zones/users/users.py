@@ -62,7 +62,11 @@ class UsersResource(SyncAPIResource):
         id: str,
         *,
         zone_id: str,
-        expand: Union[Literal["role-assignments", "groups"], List[Literal["role-assignments", "groups"]]] | Omit = omit,
+        expand: Union[
+            Literal["role-assignments", "groups", "credentials", "credentials.provider"],
+            List[Literal["role-assignments", "groups", "credentials", "credentials.provider"]],
+        ]
+        | Omit = omit,
         role_source: Literal["user", "group", "all"] | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
@@ -76,7 +80,11 @@ class UsersResource(SyncAPIResource):
         Use `expand[]=role-assignments`
         for the user's structured role grants and `expand[]=groups` for the user's group
         memberships. Role grants are direct only by default, each tagged with `source`;
-        use `role_source=all` to also include group-inherited.
+        use `role_source=all` to also include group-inherited. Use
+        `expand[]=credentials` to include the user's authentication credentials without
+        inlining providers, or `expand[]=credentials.provider` to also inline the full
+        identity provider on each federation credential. Both credential expansions are
+        deprecated: use `GET /zones/{zoneId}/users/{id}/credentials` instead.
 
         Args:
           role_source: Selects which grants `expand[]=role-assignments` returns, tagging each with
@@ -198,7 +206,9 @@ class UsersResource(SyncAPIResource):
         filter_id: Union[str, SequenceNotStr[str]] | Omit = omit,
         filter_identifier: Union[str, SequenceNotStr[str]] | Omit = omit,
         filter_issuer: Union[str, SequenceNotStr[str]] | Omit = omit,
+        filter_role_scope: Literal["unscoped", "scoped"] | Omit = omit,
         filter_role: Union[str, SequenceNotStr[str]] | Omit = omit,
+        filter_role_ne: Union[str, SequenceNotStr[str]] | Omit = omit,
         filter_subject: Union[str, SequenceNotStr[str]] | Omit = omit,
         limit: int | Omit = omit,
         query: Union[str, SequenceNotStr[str]] | Omit = omit,
@@ -226,22 +236,25 @@ class UsersResource(SyncAPIResource):
         memberships, `expand[]=credentials` to include each user's authentication
         credentials (each with its `provider_id`), and `expand[]=credentials.provider`
         to additionally inline the full identity provider on each federation credential.
-        Filter by exact email via `filter[email]` and by exact identifier via
+        The `credentials` and `credentials.provider` expansions are deprecated: read a
+        user's credentials from `GET /zones/{zoneId}/users/{id}/credentials`. Filter by
+        exact email via `filter[email]` and by exact identifier via
         `filter[identifier]`; restrict to members of a group via `filter[groups]`
-        (repeatable, OR'd across values); restrict to users directly granted a role via
+        (repeatable, OR'd across values); restrict to users granted a role via
         `filter[role]` (role identifier, repeatable up to 100, OR'd across values;
-        group-inherited grants do not match); pass `filter[external]=false` for only
-        users managed in Keycard or `filter[external]=true` for only users provisioned
-        by an external directory (omit to list both); match exactly on the user's
-        `subject` and `issuer` via `filter[subject]` and `filter[issuer]` (each
-        repeatable and OR'd across values; AND'd with each other); search via
-        `query[email]` / `query[subject]` / `query[]` (substring match, OR'd across
-        repeated values). `query[]` matches against email and the user's `subject`. Pass
-        `filter[id]` (repeatable, max 100) to restrict results to a known set of users —
-        mutually exclusive with `after`/`before` (returns 400 if combined). When
-        `filter[id]` is set, `limit` is ignored and the response contains every
-        requested user that exists in the zone, in a single page. IDs not in the zone
-        are silently omitted.
+        matches direct grants by default — pass `role_source=group` or `role_source=all`
+        for group-inherited grants, and `filter[role_scope]=unscoped|scoped` to restrict
+        by grant scope); pass `filter[external]=false` for only users managed in Keycard
+        or `filter[external]=true` for only users provisioned by an external directory
+        (omit to list both); match exactly on the user's `subject` and `issuer` via
+        `filter[subject]` and `filter[issuer]` (each repeatable and OR'd across values;
+        AND'd with each other); search via `query[email]` / `query[subject]` / `query[]`
+        (substring match, OR'd across repeated values). `query[]` matches against email
+        and the user's `subject`. Pass `filter[id]` (repeatable, max 100) to restrict
+        results to a known set of users — mutually exclusive with `after`/`before`
+        (returns 400 if combined). When `filter[id]` is set, `limit` is ignored and the
+        response contains every requested user that exists in the zone, in a single
+        page. IDs not in the zone are silently omitted.
 
         Args:
           after: Cursor for forward pagination
@@ -262,8 +275,19 @@ class UsersResource(SyncAPIResource):
 
           filter_issuer: Filter by exact `issuer`. Repeatable; OR'd across values.
 
-          filter_role: Restrict to users directly granted this role (by role identifier). Repeatable,
-              max 100; OR'd across values. Group-inherited grants do not match.
+          filter_role_scope: Restricts `filter[role]` and `filter[role][ne]` by grant scope: `unscoped`
+              matches only unscoped (zone/org-wide) grants; `scoped` matches only scoped
+              grants. Omit to match both. Requires `filter[role]` or `filter[role][ne]`.
+
+          filter_role: Restrict to users granted this role (by role identifier). Repeatable, max 100;
+              OR'd across values. Matches direct grants by default; pass `role_source=group`
+              or `role_source=all` to include group-inherited grants, and `filter[role_scope]`
+              to restrict by grant scope.
+
+          filter_role_ne: Exclude users granted this role (by role identifier). Repeatable, max 100;
+              excludes users matching any listed role. Uses the same `role_source` and
+              `filter[role_scope]` rules as `filter[role]` so `filter[role]=X` and
+              `filter[role][ne]=X` are exact complements.
 
           filter_subject: Filter by exact `subject`. Repeatable; OR'd across values.
 
@@ -275,9 +299,11 @@ class UsersResource(SyncAPIResource):
 
           query_subject: Search by the user's `subject` (substring match)
 
-          role_source: Selects which grants `expand[]=role-assignments` returns, tagging each with
-              `source`: `user` (direct only, the default), `group` (group-inherited only), or
-              `all` (both direct and group-inherited). Requires `expand[]=role-assignments`.
+          role_source: Selects which grants `expand[]=role-assignments` returns (tagging each with
+              `source`) and which grants `filter[role]` and `filter[role][ne]` match: `user`
+              (direct only, the default), `group` (group-inherited only), or `all` (both
+              direct and group-inherited). Requires `expand[]=role-assignments`,
+              `filter[role]`, or `filter[role][ne]`.
 
           sort: Comma-separated sort fields. Prefix with - for descending. Allowed: created_at,
               email, authenticated_at
@@ -310,7 +336,9 @@ class UsersResource(SyncAPIResource):
                         "filter_id": filter_id,
                         "filter_identifier": filter_identifier,
                         "filter_issuer": filter_issuer,
+                        "filter_role_scope": filter_role_scope,
                         "filter_role": filter_role,
+                        "filter_role_ne": filter_role_ne,
                         "filter_subject": filter_subject,
                         "limit": limit,
                         "query": query,
@@ -392,7 +420,11 @@ class AsyncUsersResource(AsyncAPIResource):
         id: str,
         *,
         zone_id: str,
-        expand: Union[Literal["role-assignments", "groups"], List[Literal["role-assignments", "groups"]]] | Omit = omit,
+        expand: Union[
+            Literal["role-assignments", "groups", "credentials", "credentials.provider"],
+            List[Literal["role-assignments", "groups", "credentials", "credentials.provider"]],
+        ]
+        | Omit = omit,
         role_source: Literal["user", "group", "all"] | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
@@ -406,7 +438,11 @@ class AsyncUsersResource(AsyncAPIResource):
         Use `expand[]=role-assignments`
         for the user's structured role grants and `expand[]=groups` for the user's group
         memberships. Role grants are direct only by default, each tagged with `source`;
-        use `role_source=all` to also include group-inherited.
+        use `role_source=all` to also include group-inherited. Use
+        `expand[]=credentials` to include the user's authentication credentials without
+        inlining providers, or `expand[]=credentials.provider` to also inline the full
+        identity provider on each federation credential. Both credential expansions are
+        deprecated: use `GET /zones/{zoneId}/users/{id}/credentials` instead.
 
         Args:
           role_source: Selects which grants `expand[]=role-assignments` returns, tagging each with
@@ -528,7 +564,9 @@ class AsyncUsersResource(AsyncAPIResource):
         filter_id: Union[str, SequenceNotStr[str]] | Omit = omit,
         filter_identifier: Union[str, SequenceNotStr[str]] | Omit = omit,
         filter_issuer: Union[str, SequenceNotStr[str]] | Omit = omit,
+        filter_role_scope: Literal["unscoped", "scoped"] | Omit = omit,
         filter_role: Union[str, SequenceNotStr[str]] | Omit = omit,
+        filter_role_ne: Union[str, SequenceNotStr[str]] | Omit = omit,
         filter_subject: Union[str, SequenceNotStr[str]] | Omit = omit,
         limit: int | Omit = omit,
         query: Union[str, SequenceNotStr[str]] | Omit = omit,
@@ -556,22 +594,25 @@ class AsyncUsersResource(AsyncAPIResource):
         memberships, `expand[]=credentials` to include each user's authentication
         credentials (each with its `provider_id`), and `expand[]=credentials.provider`
         to additionally inline the full identity provider on each federation credential.
-        Filter by exact email via `filter[email]` and by exact identifier via
+        The `credentials` and `credentials.provider` expansions are deprecated: read a
+        user's credentials from `GET /zones/{zoneId}/users/{id}/credentials`. Filter by
+        exact email via `filter[email]` and by exact identifier via
         `filter[identifier]`; restrict to members of a group via `filter[groups]`
-        (repeatable, OR'd across values); restrict to users directly granted a role via
+        (repeatable, OR'd across values); restrict to users granted a role via
         `filter[role]` (role identifier, repeatable up to 100, OR'd across values;
-        group-inherited grants do not match); pass `filter[external]=false` for only
-        users managed in Keycard or `filter[external]=true` for only users provisioned
-        by an external directory (omit to list both); match exactly on the user's
-        `subject` and `issuer` via `filter[subject]` and `filter[issuer]` (each
-        repeatable and OR'd across values; AND'd with each other); search via
-        `query[email]` / `query[subject]` / `query[]` (substring match, OR'd across
-        repeated values). `query[]` matches against email and the user's `subject`. Pass
-        `filter[id]` (repeatable, max 100) to restrict results to a known set of users —
-        mutually exclusive with `after`/`before` (returns 400 if combined). When
-        `filter[id]` is set, `limit` is ignored and the response contains every
-        requested user that exists in the zone, in a single page. IDs not in the zone
-        are silently omitted.
+        matches direct grants by default — pass `role_source=group` or `role_source=all`
+        for group-inherited grants, and `filter[role_scope]=unscoped|scoped` to restrict
+        by grant scope); pass `filter[external]=false` for only users managed in Keycard
+        or `filter[external]=true` for only users provisioned by an external directory
+        (omit to list both); match exactly on the user's `subject` and `issuer` via
+        `filter[subject]` and `filter[issuer]` (each repeatable and OR'd across values;
+        AND'd with each other); search via `query[email]` / `query[subject]` / `query[]`
+        (substring match, OR'd across repeated values). `query[]` matches against email
+        and the user's `subject`. Pass `filter[id]` (repeatable, max 100) to restrict
+        results to a known set of users — mutually exclusive with `after`/`before`
+        (returns 400 if combined). When `filter[id]` is set, `limit` is ignored and the
+        response contains every requested user that exists in the zone, in a single
+        page. IDs not in the zone are silently omitted.
 
         Args:
           after: Cursor for forward pagination
@@ -592,8 +633,19 @@ class AsyncUsersResource(AsyncAPIResource):
 
           filter_issuer: Filter by exact `issuer`. Repeatable; OR'd across values.
 
-          filter_role: Restrict to users directly granted this role (by role identifier). Repeatable,
-              max 100; OR'd across values. Group-inherited grants do not match.
+          filter_role_scope: Restricts `filter[role]` and `filter[role][ne]` by grant scope: `unscoped`
+              matches only unscoped (zone/org-wide) grants; `scoped` matches only scoped
+              grants. Omit to match both. Requires `filter[role]` or `filter[role][ne]`.
+
+          filter_role: Restrict to users granted this role (by role identifier). Repeatable, max 100;
+              OR'd across values. Matches direct grants by default; pass `role_source=group`
+              or `role_source=all` to include group-inherited grants, and `filter[role_scope]`
+              to restrict by grant scope.
+
+          filter_role_ne: Exclude users granted this role (by role identifier). Repeatable, max 100;
+              excludes users matching any listed role. Uses the same `role_source` and
+              `filter[role_scope]` rules as `filter[role]` so `filter[role]=X` and
+              `filter[role][ne]=X` are exact complements.
 
           filter_subject: Filter by exact `subject`. Repeatable; OR'd across values.
 
@@ -605,9 +657,11 @@ class AsyncUsersResource(AsyncAPIResource):
 
           query_subject: Search by the user's `subject` (substring match)
 
-          role_source: Selects which grants `expand[]=role-assignments` returns, tagging each with
-              `source`: `user` (direct only, the default), `group` (group-inherited only), or
-              `all` (both direct and group-inherited). Requires `expand[]=role-assignments`.
+          role_source: Selects which grants `expand[]=role-assignments` returns (tagging each with
+              `source`) and which grants `filter[role]` and `filter[role][ne]` match: `user`
+              (direct only, the default), `group` (group-inherited only), or `all` (both
+              direct and group-inherited). Requires `expand[]=role-assignments`,
+              `filter[role]`, or `filter[role][ne]`.
 
           sort: Comma-separated sort fields. Prefix with - for descending. Allowed: created_at,
               email, authenticated_at
@@ -640,7 +694,9 @@ class AsyncUsersResource(AsyncAPIResource):
                         "filter_id": filter_id,
                         "filter_identifier": filter_identifier,
                         "filter_issuer": filter_issuer,
+                        "filter_role_scope": filter_role_scope,
                         "filter_role": filter_role,
+                        "filter_role_ne": filter_role_ne,
                         "filter_subject": filter_subject,
                         "limit": limit,
                         "query": query,

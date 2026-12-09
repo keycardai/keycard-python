@@ -2,8 +2,8 @@
 
 from __future__ import annotations
 
-from typing import Dict, Iterable, Optional
-from typing_extensions import Required, Annotated, TypedDict
+from typing import Dict, List, Iterable, Optional
+from typing_extensions import Literal, Required, Annotated, TypedDict
 
 from ..._types import SequenceNotStr
 from ..._utils import PropertyInfo
@@ -153,6 +153,21 @@ class ProtocolsOauth2(TypedDict, total=False):
     scopes_supported: Optional[SequenceNotStr[str]]
 
     token_endpoint: Optional[str]
+
+    token_endpoint_auth_methods_supported: Optional[
+        List[
+            Literal[
+                "none",
+                "client_secret_post",
+                "client_secret_basic",
+                "client_secret_jwt",
+                "private_key_jwt",
+                "tls_client_auth",
+                "self_signed_tls_client_auth",
+            ]
+        ]
+    ]
+    """Client authentication methods supported by the token endpoint."""
 
     token_response_access_token_pointer: Optional[str]
     """Dot-separated path to the access token in the token response body.
