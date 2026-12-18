@@ -122,6 +122,9 @@ class ProtocolsOauth2(BaseModel):
 
     token_endpoint: Optional[str] = None
 
+    token_endpoint_auth_methods_supported: Optional[List[str]] = None
+    """Client authentication methods supported by the token endpoint."""
+
     token_response_access_token_pointer: Optional[str] = None
     """Dot-separated path to the access token in the token response body.
 

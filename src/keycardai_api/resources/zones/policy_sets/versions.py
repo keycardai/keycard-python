@@ -193,8 +193,11 @@ class VersionsResource(SyncAPIResource):
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> PolicySetVersion:
-        """
-        Set active=true to bind this version as the active zone policy set.
+        """Set `active: true` to bind this version as the active zone policy set.
+
+        This
+        requires `policy_set_bindings:activate` permission in addition to the route's
+        `policy_set_versions:update` permission.
 
         Args:
           active: Must be true. Binds this version as the active zone policy set.
@@ -635,8 +638,11 @@ class AsyncVersionsResource(AsyncAPIResource):
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> PolicySetVersion:
-        """
-        Set active=true to bind this version as the active zone policy set.
+        """Set `active: true` to bind this version as the active zone policy set.
+
+        This
+        requires `policy_set_bindings:activate` permission in addition to the route's
+        `policy_set_versions:update` permission.
 
         Args:
           active: Must be true. Binds this version as the active zone policy set.
