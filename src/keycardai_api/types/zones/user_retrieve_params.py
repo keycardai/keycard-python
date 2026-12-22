@@ -14,7 +14,10 @@ class UserRetrieveParams(TypedDict, total=False):
     zone_id: Required[Annotated[str, PropertyInfo(alias="zoneId")]]
 
     expand: Annotated[
-        Union[Literal["role-assignments", "groups"], List[Literal["role-assignments", "groups"]]],
+        Union[
+            Literal["role-assignments", "groups", "credentials", "credentials.provider"],
+            List[Literal["role-assignments", "groups", "credentials", "credentials.provider"]],
+        ],
         PropertyInfo(alias="expand[]"),
     ]
 

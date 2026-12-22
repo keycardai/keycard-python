@@ -26,6 +26,8 @@ __all__ = ["RolesResource", "AsyncRolesResource"]
 
 
 class RolesResource(SyncAPIResource):
+    """Manage role assignments for users in a zone."""
+
     @cached_property
     def with_raw_response(self) -> RolesResourceWithRawResponse:
         """
@@ -257,6 +259,8 @@ class RolesResource(SyncAPIResource):
 
 
 class AsyncRolesResource(AsyncAPIResource):
+    """Manage role assignments for users in a zone."""
+
     @cached_property
     def with_raw_response(self) -> AsyncRolesResourceWithRawResponse:
         """

@@ -19,7 +19,7 @@ from ...._response import (
 )
 from ...._base_client import make_request_options
 from ....types.zones.groups import role_add_params, role_list_params, role_remove_params
-from ....types.zones.users.role_assignment import RoleAssignment
+from ....types.zones.groups.role_add_response import RoleAddResponse
 from ....types.zones.groups.role_list_response import RoleListResponse
 
 __all__ = ["RolesResource", "AsyncRolesResource"]
@@ -145,7 +145,7 @@ class RolesResource(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
-    ) -> RoleAssignment:
+    ) -> RoleAddResponse:
         """Assigns a role to the group; members inherit it.
 
         Provide role_id, or
@@ -199,7 +199,7 @@ class RolesResource(SyncAPIResource):
             options=make_request_options(
                 extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
             ),
-            cast_to=RoleAssignment,
+            cast_to=RoleAddResponse,
         )
 
     def remove(
@@ -386,7 +386,7 @@ class AsyncRolesResource(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
-    ) -> RoleAssignment:
+    ) -> RoleAddResponse:
         """Assigns a role to the group; members inherit it.
 
         Provide role_id, or
@@ -440,7 +440,7 @@ class AsyncRolesResource(AsyncAPIResource):
             options=make_request_options(
                 extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
             ),
-            cast_to=RoleAssignment,
+            cast_to=RoleAddResponse,
         )
 
     async def remove(
