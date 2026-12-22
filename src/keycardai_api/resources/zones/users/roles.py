@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from typing import List, Union
+from typing import List
 from typing_extensions import Literal
 
 import httpx
@@ -54,8 +54,8 @@ class RolesResource(SyncAPIResource):
         zone_id: str,
         after: str | Omit = omit,
         before: str | Omit = omit,
-        expand: Union[Literal["total_count"], List[Literal["total_count"]]] | Omit = omit,
-        filter_scope_id: Union[str, SequenceNotStr[str]] | Omit = omit,
+        expand: List[Literal["total_count"]] | Omit = omit,
+        filter_scope_id: SequenceNotStr[str] | Omit = omit,
         filter_scoped: bool | Omit = omit,
         limit: int | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
@@ -78,9 +78,6 @@ class RolesResource(SyncAPIResource):
           after: Cursor for forward pagination
 
           before: Cursor for backward pagination
-
-          filter_scope_id: Restrict results to assignments scoped to this target ID (e.g. a zone ID).
-              Repeatable, max 100; values are OR'd. Unscoped assignments never match.
 
           filter_scoped: `false` keeps only unscoped assignments (those applying to the zone itself, e.g.
               an org role); `true` keeps only scoped ones. Omit to list both.
@@ -287,8 +284,8 @@ class AsyncRolesResource(AsyncAPIResource):
         zone_id: str,
         after: str | Omit = omit,
         before: str | Omit = omit,
-        expand: Union[Literal["total_count"], List[Literal["total_count"]]] | Omit = omit,
-        filter_scope_id: Union[str, SequenceNotStr[str]] | Omit = omit,
+        expand: List[Literal["total_count"]] | Omit = omit,
+        filter_scope_id: SequenceNotStr[str] | Omit = omit,
         filter_scoped: bool | Omit = omit,
         limit: int | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
@@ -311,9 +308,6 @@ class AsyncRolesResource(AsyncAPIResource):
           after: Cursor for forward pagination
 
           before: Cursor for backward pagination
-
-          filter_scope_id: Restrict results to assignments scoped to this target ID (e.g. a zone ID).
-              Repeatable, max 100; values are OR'd. Unscoped assignments never match.
 
           filter_scoped: `false` keeps only unscoped assignments (those applying to the zone itself, e.g.
               an org role); `true` keeps only scoped ones. Omit to list both.

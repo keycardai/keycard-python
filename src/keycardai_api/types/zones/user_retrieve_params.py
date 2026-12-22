@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from typing import List, Union
+from typing import List
 from typing_extensions import Literal, Required, Annotated, TypedDict
 
 from ..._utils import PropertyInfo
@@ -13,13 +13,7 @@ __all__ = ["UserRetrieveParams"]
 class UserRetrieveParams(TypedDict, total=False):
     zone_id: Required[Annotated[str, PropertyInfo(alias="zoneId")]]
 
-    expand: Annotated[
-        Union[
-            Literal["role-assignments", "groups", "credentials", "credentials.provider"],
-            List[Literal["role-assignments", "groups", "credentials", "credentials.provider"]],
-        ],
-        PropertyInfo(alias="expand[]"),
-    ]
+    expand: List[Literal["role-assignments", "groups", "credentials", "credentials.provider"]]
 
     role_source: Literal["user", "group", "all"]
     """

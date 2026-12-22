@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from typing import List, Union
+from typing import List
 from typing_extensions import Literal
 
 import httpx
@@ -63,11 +63,7 @@ class UsersResource(SyncAPIResource):
         id: str,
         *,
         zone_id: str,
-        expand: Union[
-            Literal["role-assignments", "groups", "credentials", "credentials.provider"],
-            List[Literal["role-assignments", "groups", "credentials", "credentials.provider"]],
-        ]
-        | Omit = omit,
+        expand: List[Literal["role-assignments", "groups", "credentials", "credentials.provider"]] | Omit = omit,
         role_source: Literal["user", "group", "all"] | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
@@ -178,7 +174,7 @@ class UsersResource(SyncAPIResource):
         *,
         after: str | Omit = omit,
         before: str | Omit = omit,
-        expand: Union[
+        expand: List[
             Literal[
                 "total_count",
                 "session_count",
@@ -187,34 +183,23 @@ class UsersResource(SyncAPIResource):
                 "groups",
                 "credentials",
                 "credentials.provider",
-            ],
-            List[
-                Literal[
-                    "total_count",
-                    "session_count",
-                    "grant_count",
-                    "role-assignments",
-                    "groups",
-                    "credentials",
-                    "credentials.provider",
-                ]
-            ],
+            ]
         ]
         | Omit = omit,
-        filter_email: Union[str, SequenceNotStr[str]] | Omit = omit,
+        filter_email: SequenceNotStr[str] | Omit = omit,
         filter_external: bool | Omit = omit,
-        filter_groups: Union[str, SequenceNotStr[str]] | Omit = omit,
-        filter_id: Union[str, SequenceNotStr[str]] | Omit = omit,
-        filter_identifier: Union[str, SequenceNotStr[str]] | Omit = omit,
-        filter_issuer: Union[str, SequenceNotStr[str]] | Omit = omit,
+        filter_groups: SequenceNotStr[str] | Omit = omit,
+        filter_id: SequenceNotStr[str] | Omit = omit,
+        filter_identifier: SequenceNotStr[str] | Omit = omit,
+        filter_issuer: SequenceNotStr[str] | Omit = omit,
         filter_role_scope: Literal["unscoped", "scoped"] | Omit = omit,
-        filter_role: Union[str, SequenceNotStr[str]] | Omit = omit,
-        filter_role_ne: Union[str, SequenceNotStr[str]] | Omit = omit,
-        filter_subject: Union[str, SequenceNotStr[str]] | Omit = omit,
+        filter_role: SequenceNotStr[str] | Omit = omit,
+        filter_role_ne: SequenceNotStr[str] | Omit = omit,
+        filter_subject: SequenceNotStr[str] | Omit = omit,
         limit: int | Omit = omit,
-        query: Union[str, SequenceNotStr[str]] | Omit = omit,
-        query_email: Union[str, SequenceNotStr[str]] | Omit = omit,
-        query_subject: Union[str, SequenceNotStr[str]] | Omit = omit,
+        query: SequenceNotStr[str] | Omit = omit,
+        query_email: SequenceNotStr[str] | Omit = omit,
+        query_subject: SequenceNotStr[str] | Omit = omit,
         role_source: Literal["user", "group", "all"] | Omit = omit,
         sort: str | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
@@ -262,43 +247,14 @@ class UsersResource(SyncAPIResource):
 
           before: Cursor for backward pagination
 
-          filter_email: Filter by exact email address
-
           filter_external: Filter by source: `false` for users managed in Keycard, `true` for users
               provisioned by an external directory. Omit to list both.
-
-          filter_groups: Restrict to members of this group (by group ID). Repeatable; OR'd across values.
-
-          filter_id: Restrict results to users with this publicId. Repeatable, max 100. Mutually
-              exclusive with after/before.
-
-          filter_identifier: Filter by exact user identifier
-
-          filter_issuer: Filter by exact `issuer`. Repeatable; OR'd across values.
 
           filter_role_scope: Restricts `filter[role]` and `filter[role][ne]` by grant scope: `unscoped`
               matches only unscoped (zone/org-wide) grants; `scoped` matches only scoped
               grants. Omit to match both. Requires `filter[role]` or `filter[role][ne]`.
 
-          filter_role: Restrict to users granted this role (by role identifier). Repeatable, max 100;
-              OR'd across values. Matches direct grants by default; pass `role_source=group`
-              or `role_source=all` to include group-inherited grants, and `filter[role_scope]`
-              to restrict by grant scope.
-
-          filter_role_ne: Exclude users granted this role (by role identifier). Repeatable, max 100;
-              excludes users matching any listed role. Uses the same `role_source` and
-              `filter[role_scope]` rules as `filter[role]` so `filter[role]=X` and
-              `filter[role][ne]=X` are exact complements.
-
-          filter_subject: Filter by exact `subject`. Repeatable; OR'd across values.
-
           limit: Maximum number of items to return
-
-          query: Search across email and the user's `subject` (substring match)
-
-          query_email: Search by email (substring match)
-
-          query_subject: Search by the user's `subject` (substring match)
 
           role_source: Selects which grants `expand[]=role-assignments` returns (tagging each with
               `source`) and which grants `filter[role]` and `filter[role][ne]` match: `user`
@@ -422,11 +378,7 @@ class AsyncUsersResource(AsyncAPIResource):
         id: str,
         *,
         zone_id: str,
-        expand: Union[
-            Literal["role-assignments", "groups", "credentials", "credentials.provider"],
-            List[Literal["role-assignments", "groups", "credentials", "credentials.provider"]],
-        ]
-        | Omit = omit,
+        expand: List[Literal["role-assignments", "groups", "credentials", "credentials.provider"]] | Omit = omit,
         role_source: Literal["user", "group", "all"] | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
@@ -537,7 +489,7 @@ class AsyncUsersResource(AsyncAPIResource):
         *,
         after: str | Omit = omit,
         before: str | Omit = omit,
-        expand: Union[
+        expand: List[
             Literal[
                 "total_count",
                 "session_count",
@@ -546,34 +498,23 @@ class AsyncUsersResource(AsyncAPIResource):
                 "groups",
                 "credentials",
                 "credentials.provider",
-            ],
-            List[
-                Literal[
-                    "total_count",
-                    "session_count",
-                    "grant_count",
-                    "role-assignments",
-                    "groups",
-                    "credentials",
-                    "credentials.provider",
-                ]
-            ],
+            ]
         ]
         | Omit = omit,
-        filter_email: Union[str, SequenceNotStr[str]] | Omit = omit,
+        filter_email: SequenceNotStr[str] | Omit = omit,
         filter_external: bool | Omit = omit,
-        filter_groups: Union[str, SequenceNotStr[str]] | Omit = omit,
-        filter_id: Union[str, SequenceNotStr[str]] | Omit = omit,
-        filter_identifier: Union[str, SequenceNotStr[str]] | Omit = omit,
-        filter_issuer: Union[str, SequenceNotStr[str]] | Omit = omit,
+        filter_groups: SequenceNotStr[str] | Omit = omit,
+        filter_id: SequenceNotStr[str] | Omit = omit,
+        filter_identifier: SequenceNotStr[str] | Omit = omit,
+        filter_issuer: SequenceNotStr[str] | Omit = omit,
         filter_role_scope: Literal["unscoped", "scoped"] | Omit = omit,
-        filter_role: Union[str, SequenceNotStr[str]] | Omit = omit,
-        filter_role_ne: Union[str, SequenceNotStr[str]] | Omit = omit,
-        filter_subject: Union[str, SequenceNotStr[str]] | Omit = omit,
+        filter_role: SequenceNotStr[str] | Omit = omit,
+        filter_role_ne: SequenceNotStr[str] | Omit = omit,
+        filter_subject: SequenceNotStr[str] | Omit = omit,
         limit: int | Omit = omit,
-        query: Union[str, SequenceNotStr[str]] | Omit = omit,
-        query_email: Union[str, SequenceNotStr[str]] | Omit = omit,
-        query_subject: Union[str, SequenceNotStr[str]] | Omit = omit,
+        query: SequenceNotStr[str] | Omit = omit,
+        query_email: SequenceNotStr[str] | Omit = omit,
+        query_subject: SequenceNotStr[str] | Omit = omit,
         role_source: Literal["user", "group", "all"] | Omit = omit,
         sort: str | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
@@ -621,43 +562,14 @@ class AsyncUsersResource(AsyncAPIResource):
 
           before: Cursor for backward pagination
 
-          filter_email: Filter by exact email address
-
           filter_external: Filter by source: `false` for users managed in Keycard, `true` for users
               provisioned by an external directory. Omit to list both.
-
-          filter_groups: Restrict to members of this group (by group ID). Repeatable; OR'd across values.
-
-          filter_id: Restrict results to users with this publicId. Repeatable, max 100. Mutually
-              exclusive with after/before.
-
-          filter_identifier: Filter by exact user identifier
-
-          filter_issuer: Filter by exact `issuer`. Repeatable; OR'd across values.
 
           filter_role_scope: Restricts `filter[role]` and `filter[role][ne]` by grant scope: `unscoped`
               matches only unscoped (zone/org-wide) grants; `scoped` matches only scoped
               grants. Omit to match both. Requires `filter[role]` or `filter[role][ne]`.
 
-          filter_role: Restrict to users granted this role (by role identifier). Repeatable, max 100;
-              OR'd across values. Matches direct grants by default; pass `role_source=group`
-              or `role_source=all` to include group-inherited grants, and `filter[role_scope]`
-              to restrict by grant scope.
-
-          filter_role_ne: Exclude users granted this role (by role identifier). Repeatable, max 100;
-              excludes users matching any listed role. Uses the same `role_source` and
-              `filter[role_scope]` rules as `filter[role]` so `filter[role]=X` and
-              `filter[role][ne]=X` are exact complements.
-
-          filter_subject: Filter by exact `subject`. Repeatable; OR'd across values.
-
           limit: Maximum number of items to return
-
-          query: Search across email and the user's `subject` (substring match)
-
-          query_email: Search by email (substring match)
-
-          query_subject: Search by the user's `subject` (substring match)
 
           role_source: Selects which grants `expand[]=role-assignments` returns (tagging each with
               `source`) and which grants `filter[role]` and `filter[role][ne]` match: `user`
