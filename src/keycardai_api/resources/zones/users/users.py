@@ -36,6 +36,7 @@ __all__ = ["UsersResource", "AsyncUsersResource"]
 class UsersResource(SyncAPIResource):
     @cached_property
     def roles(self) -> RolesResource:
+        """Manage role assignments for users in a zone."""
         return RolesResource(self._client)
 
     @cached_property
@@ -394,6 +395,7 @@ class UsersResource(SyncAPIResource):
 class AsyncUsersResource(AsyncAPIResource):
     @cached_property
     def roles(self) -> AsyncRolesResource:
+        """Manage role assignments for users in a zone."""
         return AsyncRolesResource(self._client)
 
     @cached_property
@@ -768,6 +770,7 @@ class UsersResourceWithRawResponse:
 
     @cached_property
     def roles(self) -> RolesResourceWithRawResponse:
+        """Manage role assignments for users in a zone."""
         return RolesResourceWithRawResponse(self._users.roles)
 
 
@@ -790,6 +793,7 @@ class AsyncUsersResourceWithRawResponse:
 
     @cached_property
     def roles(self) -> AsyncRolesResourceWithRawResponse:
+        """Manage role assignments for users in a zone."""
         return AsyncRolesResourceWithRawResponse(self._users.roles)
 
 
@@ -812,6 +816,7 @@ class UsersResourceWithStreamingResponse:
 
     @cached_property
     def roles(self) -> RolesResourceWithStreamingResponse:
+        """Manage role assignments for users in a zone."""
         return RolesResourceWithStreamingResponse(self._users.roles)
 
 
@@ -834,4 +839,5 @@ class AsyncUsersResourceWithStreamingResponse:
 
     @cached_property
     def roles(self) -> AsyncRolesResourceWithStreamingResponse:
+        """Manage role assignments for users in a zone."""
         return AsyncRolesResourceWithStreamingResponse(self._users.roles)

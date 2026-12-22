@@ -11,29 +11,29 @@ from ..._models import BaseModel
 __all__ = [
     "User",
     "Credential",
-    "CredentialUserCredentialFederation",
-    "CredentialUserCredentialFederationProvider",
-    "CredentialUserCredentialFederationProviderMetadata",
-    "CredentialUserCredentialFederationProviderProtocols",
-    "CredentialUserCredentialFederationProviderProtocolsOauth2",
-    "CredentialUserCredentialFederationProviderProtocolsOauth2Jwks",
-    "CredentialUserCredentialFederationProviderProtocolsOauth2JwksKey",
-    "CredentialUserCredentialFederationProviderProtocolsOpenid",
-    "CredentialUserCredentialPassword",
+    "CredentialIamGoUserCredentialFederation",
+    "CredentialIamGoUserCredentialFederationProvider",
+    "CredentialIamGoUserCredentialFederationProviderMetadata",
+    "CredentialIamGoUserCredentialFederationProviderProtocols",
+    "CredentialIamGoUserCredentialFederationProviderProtocolsOauth2",
+    "CredentialIamGoUserCredentialFederationProviderProtocolsOauth2Jwks",
+    "CredentialIamGoUserCredentialFederationProviderProtocolsOauth2JwksKey",
+    "CredentialIamGoUserCredentialFederationProviderProtocolsOpenid",
+    "CredentialIamGoUserCredentialPassword",
     "Group",
     "RoleAssignment",
     "RoleAssignmentScope",
 ]
 
 
-class CredentialUserCredentialFederationProviderMetadata(BaseModel):
+class CredentialIamGoUserCredentialFederationProviderMetadata(BaseModel):
     """Provider metadata"""
 
     icon_url: Optional[str] = None
     """Icon URL"""
 
 
-class CredentialUserCredentialFederationProviderProtocolsOauth2JwksKey(BaseModel):
+class CredentialIamGoUserCredentialFederationProviderProtocolsOauth2JwksKey(BaseModel):
     """A public JSON Web Key (RFC 7517).
 
     Members beyond those listed, such as n and e, or crv, x and y, are kept as given. Private key material is rejected.
@@ -67,15 +67,15 @@ class CredentialUserCredentialFederationProviderProtocolsOauth2JwksKey(BaseModel
         __pydantic_extra__: Dict[str, object]
 
 
-class CredentialUserCredentialFederationProviderProtocolsOauth2Jwks(BaseModel):
+class CredentialIamGoUserCredentialFederationProviderProtocolsOauth2Jwks(BaseModel):
     """
     Inline JSON Web Key Set (RFC 7517) used to verify the provider's tokens instead of fetching jwks_uri or discovery, for issuers Keycard can't reach, such as a local Kubernetes cluster. Mutually exclusive with jwks_uri. Keys stay trusted until removed, so add a rotated key before the issuer signs with it.
     """
 
-    keys: List[CredentialUserCredentialFederationProviderProtocolsOauth2JwksKey]
+    keys: List[CredentialIamGoUserCredentialFederationProviderProtocolsOauth2JwksKey]
 
 
-class CredentialUserCredentialFederationProviderProtocolsOauth2(BaseModel):
+class CredentialIamGoUserCredentialFederationProviderProtocolsOauth2(BaseModel):
     """OAuth 2.0 protocol configuration"""
 
     issuer: str
@@ -101,7 +101,7 @@ class CredentialUserCredentialFederationProviderProtocolsOauth2(BaseModel):
 
     code_challenge_methods_supported: Optional[List[str]] = None
 
-    jwks: Optional[CredentialUserCredentialFederationProviderProtocolsOauth2Jwks] = None
+    jwks: Optional[CredentialIamGoUserCredentialFederationProviderProtocolsOauth2Jwks] = None
     """
     Inline JSON Web Key Set (RFC 7517) used to verify the provider's tokens instead
     of fetching jwks_uri or discovery, for issuers Keycard can't reach, such as a
@@ -139,7 +139,7 @@ class CredentialUserCredentialFederationProviderProtocolsOauth2(BaseModel):
     """
 
 
-class CredentialUserCredentialFederationProviderProtocolsOpenid(BaseModel):
+class CredentialIamGoUserCredentialFederationProviderProtocolsOpenid(BaseModel):
     """OpenID Connect protocol configuration"""
 
     scopes: Optional[List[str]] = None
@@ -163,17 +163,17 @@ class CredentialUserCredentialFederationProviderProtocolsOpenid(BaseModel):
     userinfo_endpoint: Optional[str] = None
 
 
-class CredentialUserCredentialFederationProviderProtocols(BaseModel):
+class CredentialIamGoUserCredentialFederationProviderProtocols(BaseModel):
     """Protocol-specific configuration"""
 
-    oauth2: Optional[CredentialUserCredentialFederationProviderProtocolsOauth2] = None
+    oauth2: Optional[CredentialIamGoUserCredentialFederationProviderProtocolsOauth2] = None
     """OAuth 2.0 protocol configuration"""
 
-    openid: Optional[CredentialUserCredentialFederationProviderProtocolsOpenid] = None
+    openid: Optional[CredentialIamGoUserCredentialFederationProviderProtocolsOpenid] = None
     """OpenID Connect protocol configuration"""
 
 
-class CredentialUserCredentialFederationProvider(BaseModel):
+class CredentialIamGoUserCredentialFederationProvider(BaseModel):
     """
     A Provider is a system that supplies access to Resources and allows actors (Users or Applications) to authenticate.
     """
@@ -214,16 +214,16 @@ class CredentialUserCredentialFederationProvider(BaseModel):
     description: Optional[str] = None
     """Human-readable description"""
 
-    metadata: Optional[CredentialUserCredentialFederationProviderMetadata] = None
+    metadata: Optional[CredentialIamGoUserCredentialFederationProviderMetadata] = None
     """Provider metadata"""
 
-    protocols: Optional[CredentialUserCredentialFederationProviderProtocols] = None
+    protocols: Optional[CredentialIamGoUserCredentialFederationProviderProtocols] = None
     """Protocol-specific configuration"""
 
     type: Optional[Literal["external", "keycard-vault", "keycard-sts"]] = None
 
 
-class CredentialUserCredentialFederation(BaseModel):
+class CredentialIamGoUserCredentialFederation(BaseModel):
     """Federation credential: the user authenticates through an identity provider."""
 
     created_at: datetime
@@ -243,7 +243,7 @@ class CredentialUserCredentialFederation(BaseModel):
     issuer: Optional[str] = None
     """Issuer identifier of the identity provider."""
 
-    provider: Optional[CredentialUserCredentialFederationProvider] = None
+    provider: Optional[CredentialIamGoUserCredentialFederationProvider] = None
     """
     A Provider is a system that supplies access to Resources and allows actors
     (Users or Applications) to authenticate.
@@ -253,7 +253,7 @@ class CredentialUserCredentialFederation(BaseModel):
     """Subject identifier from the identity provider."""
 
 
-class CredentialUserCredentialPassword(BaseModel):
+class CredentialIamGoUserCredentialPassword(BaseModel):
     """Password credential: the user authenticates with email and password.
 
     The email lives on the user.
@@ -268,7 +268,7 @@ class CredentialUserCredentialPassword(BaseModel):
     """Entity update timestamp"""
 
 
-Credential: TypeAlias = Union[CredentialUserCredentialFederation, CredentialUserCredentialPassword]
+Credential: TypeAlias = Union[CredentialIamGoUserCredentialFederation, CredentialIamGoUserCredentialPassword]
 
 
 class Group(BaseModel):
