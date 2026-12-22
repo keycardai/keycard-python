@@ -9,7 +9,7 @@ __all__ = ["UserListResponse", "Pagination"]
 
 
 class Pagination(BaseModel):
-    """Cursor-based pagination metadata"""
+    """Cursor-based pagination metadata returned alongside a list of results"""
 
     after_cursor: Optional[str] = None
     """An opaque cursor used for paginating through a list of results"""
@@ -18,9 +18,9 @@ class Pagination(BaseModel):
     """An opaque cursor used for paginating through a list of results"""
 
     total_count: Optional[int] = None
-    """Total number of items matching the query.
+    """Total number of items across all pages.
 
-    Only included when expand[]=total_count is requested.
+    Only present when the request includes ?expand[]=total_count.
     """
 
 
@@ -28,4 +28,4 @@ class UserListResponse(BaseModel):
     items: List[User]
 
     pagination: Pagination
-    """Cursor-based pagination metadata"""
+    """Cursor-based pagination metadata returned alongside a list of results"""

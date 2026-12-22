@@ -37,8 +37,8 @@ class TestRoles:
             zone_id="zoneId",
             after="x",
             before="x",
-            expand="total_count",
-            filter_scope_id="string",
+            expand=["total_count"],
+            filter_scope_id=["string"],
             filter_scoped=True,
             limit=1,
         )
@@ -252,8 +252,8 @@ class TestAsyncRoles:
             zone_id="zoneId",
             after="x",
             before="x",
-            expand="total_count",
-            filter_scope_id="string",
+            expand=["total_count"],
+            filter_scope_id=["string"],
             filter_scoped=True,
             limit=1,
         )

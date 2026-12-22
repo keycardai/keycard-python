@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from typing import List, Union
+from typing import List
 from typing_extensions import Literal, Annotated, TypedDict
 
 from ..._types import SequenceNotStr
@@ -18,34 +18,19 @@ class UserListParams(TypedDict, total=False):
     before: str
     """Cursor for backward pagination"""
 
-    expand: Annotated[
-        Union[
-            Literal[
-                "total_count",
-                "session_count",
-                "grant_count",
-                "role-assignments",
-                "groups",
-                "credentials",
-                "credentials.provider",
-            ],
-            List[
-                Literal[
-                    "total_count",
-                    "session_count",
-                    "grant_count",
-                    "role-assignments",
-                    "groups",
-                    "credentials",
-                    "credentials.provider",
-                ]
-            ],
-        ],
-        PropertyInfo(alias="expand[]"),
+    expand: List[
+        Literal[
+            "total_count",
+            "session_count",
+            "grant_count",
+            "role-assignments",
+            "groups",
+            "credentials",
+            "credentials.provider",
+        ]
     ]
 
-    filter_email: Annotated[Union[str, SequenceNotStr[str]], PropertyInfo(alias="filter[email]")]
-    """Filter by exact email address"""
+    filter_email: Annotated[SequenceNotStr[str], PropertyInfo(alias="filter[email]")]
 
     filter_external: Annotated[bool, PropertyInfo(alias="filter[external]")]
     """
@@ -53,50 +38,43 @@ class UserListParams(TypedDict, total=False):
     provisioned by an external directory. Omit to list both.
     """
 
-    filter_groups: Annotated[Union[str, SequenceNotStr[str]], PropertyInfo(alias="filter[groups]")]
-    """Restrict to members of this group (by group ID).
+    filter_groups: Annotated[SequenceNotStr[str], PropertyInfo(alias="filter[groups]")]
 
-    Repeatable; OR'd across values.
+    filter_id: Annotated[SequenceNotStr[str], PropertyInfo(alias="filter[id]")]
+
+    filter_identifier: Annotated[SequenceNotStr[str], PropertyInfo(alias="filter[identifier]")]
+
+    filter_issuer: Annotated[SequenceNotStr[str], PropertyInfo(alias="filter[issuer]")]
+
+    filter_role_scope: Annotated[Literal["unscoped", "scoped"], PropertyInfo(alias="filter[role_scope]")]
+    """
+    Restricts `filter[role]` and `filter[role][ne]` by grant scope: `unscoped`
+    matches only unscoped (zone/org-wide) grants; `scoped` matches only scoped
+    grants. Omit to match both. Requires `filter[role]` or `filter[role][ne]`.
     """
 
-    filter_id: Annotated[Union[str, SequenceNotStr[str]], PropertyInfo(alias="filter[id]")]
-    """Restrict results to users with this publicId.
+    filter_role: Annotated[SequenceNotStr[str], PropertyInfo(alias="filter[role]")]
 
-    Repeatable, max 100. Mutually exclusive with after/before.
-    """
+    filter_role_ne: Annotated[SequenceNotStr[str], PropertyInfo(alias="filter[role][ne]")]
 
-    filter_identifier: Annotated[Union[str, SequenceNotStr[str]], PropertyInfo(alias="filter[identifier]")]
-    """Filter by exact user identifier"""
-
-    filter_issuer: Annotated[Union[str, SequenceNotStr[str]], PropertyInfo(alias="filter[issuer]")]
-    """Filter by exact `issuer`. Repeatable; OR'd across values."""
-
-    filter_role: Annotated[Union[str, SequenceNotStr[str]], PropertyInfo(alias="filter[role]")]
-    """Restrict to users directly granted this role (by role identifier).
-
-    Repeatable, max 100; OR'd across values. Group-inherited grants do not match.
-    """
-
-    filter_subject: Annotated[Union[str, SequenceNotStr[str]], PropertyInfo(alias="filter[subject]")]
-    """Filter by exact `subject`. Repeatable; OR'd across values."""
+    filter_subject: Annotated[SequenceNotStr[str], PropertyInfo(alias="filter[subject]")]
 
     limit: int
     """Maximum number of items to return"""
 
-    query: Annotated[Union[str, SequenceNotStr[str]], PropertyInfo(alias="query[]")]
-    """Search across email and the user's `subject` (substring match)"""
+    query: SequenceNotStr[str]
 
-    query_email: Annotated[Union[str, SequenceNotStr[str]], PropertyInfo(alias="query[email]")]
-    """Search by email (substring match)"""
+    query_email: Annotated[SequenceNotStr[str], PropertyInfo(alias="query[email]")]
 
-    query_subject: Annotated[Union[str, SequenceNotStr[str]], PropertyInfo(alias="query[subject]")]
-    """Search by the user's `subject` (substring match)"""
+    query_subject: Annotated[SequenceNotStr[str], PropertyInfo(alias="query[subject]")]
 
     role_source: Literal["user", "group", "all"]
     """
-    Selects which grants `expand[]=role-assignments` returns, tagging each with
-    `source`: `user` (direct only, the default), `group` (group-inherited only), or
-    `all` (both direct and group-inherited). Requires `expand[]=role-assignments`.
+    Selects which grants `expand[]=role-assignments` returns (tagging each with
+    `source`) and which grants `filter[role]` and `filter[role][ne]` match: `user`
+    (direct only, the default), `group` (group-inherited only), or `all` (both
+    direct and group-inherited). Requires `expand[]=role-assignments`,
+    `filter[role]`, or `filter[role][ne]`.
     """
 
     sort: str
