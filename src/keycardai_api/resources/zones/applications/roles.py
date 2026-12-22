@@ -19,8 +19,8 @@ from ...._response import (
 )
 from ...._base_client import make_request_options
 from ....types.zones.applications import role_list_params, role_assign_params, role_revoke_params
-from ....types.zones.users.role_assignment import RoleAssignment
 from ....types.zones.applications.role_list_response import RoleListResponse
+from ....types.zones.applications.role_assign_response import RoleAssignResponse
 
 __all__ = ["RolesResource", "AsyncRolesResource"]
 
@@ -124,7 +124,7 @@ class RolesResource(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
-    ) -> RoleAssignment:
+    ) -> RoleAssignResponse:
         """Assigns a role to the application.
 
         Provide exactly one of role_id or
@@ -183,7 +183,7 @@ class RolesResource(SyncAPIResource):
             options=make_request_options(
                 extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
             ),
-            cast_to=RoleAssignment,
+            cast_to=RoleAssignResponse,
         )
 
     def revoke(
@@ -349,7 +349,7 @@ class AsyncRolesResource(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
-    ) -> RoleAssignment:
+    ) -> RoleAssignResponse:
         """Assigns a role to the application.
 
         Provide exactly one of role_id or
@@ -408,7 +408,7 @@ class AsyncRolesResource(AsyncAPIResource):
             options=make_request_options(
                 extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
             ),
-            cast_to=RoleAssignment,
+            cast_to=RoleAssignResponse,
         )
 
     async def revoke(

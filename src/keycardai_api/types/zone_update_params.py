@@ -97,7 +97,7 @@ class ProtocolsOauth2(TypedDict, total=False):
     """Whether PKCE is required for authorization code flows"""
 
     session_max_lifetime_seconds: Optional[int]
-    """Maximum age of a regular session. Range: 1 hour to 1 year. Default: 90 days."""
+    """Maximum age of a regular session. Range: 1 hour to 1 year. Default: 24 hours."""
 
 
 class Protocols(TypedDict, total=False):

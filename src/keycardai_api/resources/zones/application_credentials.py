@@ -87,8 +87,10 @@ class ApplicationCredentialsResource(SyncAPIResource):
               accepted without checking application-specific claims. A version 2 credential
               must set subject or authentication_condition.
 
-          version: Credential behavior version. Immutable. Defaults to 1 when omitted. A version 2
-              credential's identifier is its ID, which the workload sends as client_id.
+          version: Credential behavior version. Immutable. Version 1 is deprecated, as is omitting
+              this field, which defaults to version 1. Explicitly set version to 2 for new
+              credentials. A version 2 credential's identifier is its ID, which the workload
+              sends as client_id.
 
           extra_headers: Send extra headers
 
@@ -758,8 +760,10 @@ class AsyncApplicationCredentialsResource(AsyncAPIResource):
               accepted without checking application-specific claims. A version 2 credential
               must set subject or authentication_condition.
 
-          version: Credential behavior version. Immutable. Defaults to 1 when omitted. A version 2
-              credential's identifier is its ID, which the workload sends as client_id.
+          version: Credential behavior version. Immutable. Version 1 is deprecated, as is omitting
+              this field, which defaults to version 1. Explicitly set version to 2 for new
+              credentials. A version 2 credential's identifier is its ID, which the workload
+              sends as client_id.
 
           extra_headers: Send extra headers
 

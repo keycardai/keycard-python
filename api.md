@@ -65,13 +65,13 @@ Methods:
 Types:
 
 ```python
-from keycardai_api.types.zones.applications import RoleListResponse
+from keycardai_api.types.zones.applications import RoleListResponse, RoleAssignResponse
 ```
 
 Methods:
 
 - <code title="get /zones/{zoneId}/applications/{applicationId}/roles">client.zones.applications.roles.<a href="./src/keycardai_api/resources/zones/applications/roles.py">list</a>(application_id, \*, zone_id, \*\*<a href="src/keycardai_api/types/zones/applications/role_list_params.py">params</a>) -> <a href="./src/keycardai_api/types/zones/applications/role_list_response.py">RoleListResponse</a></code>
-- <code title="post /zones/{zoneId}/applications/{applicationId}/roles">client.zones.applications.roles.<a href="./src/keycardai_api/resources/zones/applications/roles.py">assign</a>(application_id, \*, zone_id, \*\*<a href="src/keycardai_api/types/zones/applications/role_assign_params.py">params</a>) -> <a href="./src/keycardai_api/types/zones/users/role_assignment.py">RoleAssignment</a></code>
+- <code title="post /zones/{zoneId}/applications/{applicationId}/roles">client.zones.applications.roles.<a href="./src/keycardai_api/resources/zones/applications/roles.py">assign</a>(application_id, \*, zone_id, \*\*<a href="src/keycardai_api/types/zones/applications/role_assign_params.py">params</a>) -> <a href="./src/keycardai_api/types/zones/applications/role_assign_response.py">RoleAssignResponse</a></code>
 - <code title="delete /zones/{zoneId}/applications/{applicationId}/roles/{roleId}">client.zones.applications.roles.<a href="./src/keycardai_api/resources/zones/applications/roles.py">revoke</a>(role_id, \*, zone_id, application_id, \*\*<a href="src/keycardai_api/types/zones/applications/role_revoke_params.py">params</a>) -> None</code>
 
 ## ApplicationCredentials
@@ -256,13 +256,13 @@ Methods:
 Types:
 
 ```python
-from keycardai_api.types.zones.groups import RoleListResponse
+from keycardai_api.types.zones.groups import RoleListResponse, RoleAddResponse
 ```
 
 Methods:
 
 - <code title="get /zones/{zoneId}/groups/{groupId}/roles">client.zones.groups.roles.<a href="./src/keycardai_api/resources/zones/groups/roles.py">list</a>(group_id, \*, zone_id, \*\*<a href="src/keycardai_api/types/zones/groups/role_list_params.py">params</a>) -> <a href="./src/keycardai_api/types/zones/groups/role_list_response.py">RoleListResponse</a></code>
-- <code title="post /zones/{zoneId}/groups/{groupId}/roles">client.zones.groups.roles.<a href="./src/keycardai_api/resources/zones/groups/roles.py">add</a>(group_id, \*, zone_id, \*\*<a href="src/keycardai_api/types/zones/groups/role_add_params.py">params</a>) -> <a href="./src/keycardai_api/types/zones/users/role_assignment.py">RoleAssignment</a></code>
+- <code title="post /zones/{zoneId}/groups/{groupId}/roles">client.zones.groups.roles.<a href="./src/keycardai_api/resources/zones/groups/roles.py">add</a>(group_id, \*, zone_id, \*\*<a href="src/keycardai_api/types/zones/groups/role_add_params.py">params</a>) -> <a href="./src/keycardai_api/types/zones/groups/role_add_response.py">RoleAddResponse</a></code>
 - <code title="delete /zones/{zoneId}/groups/{groupId}/roles/{roleId}">client.zones.groups.roles.<a href="./src/keycardai_api/resources/zones/groups/roles.py">remove</a>(role_id, \*, zone_id, group_id, \*\*<a href="src/keycardai_api/types/zones/groups/role_remove_params.py">params</a>) -> None</code>
 
 ## Secrets
