@@ -367,9 +367,10 @@ class PolicyBindingsResource(SyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> PolicySetBinding:
         """
-        Upserts a binding for a slot identified by (scope_type, scope_target_id, mode).
-        If a binding already exists for the slot, it is replaced. The binding ID is
-        stable per slot and survives replacements.
+        Upserts a shadow binding for a slot identified by (scope_type, scope_target_id,
+        mode). If a binding already exists for the slot, it is replaced. The binding ID
+        is stable per slot and survives replacements. To replace the active binding,
+        activate a policy set version through the policy-sets API.
 
         Args:
           mode: Binding mode
@@ -766,9 +767,10 @@ class AsyncPolicyBindingsResource(AsyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> PolicySetBinding:
         """
-        Upserts a binding for a slot identified by (scope_type, scope_target_id, mode).
-        If a binding already exists for the slot, it is replaced. The binding ID is
-        stable per slot and survives replacements.
+        Upserts a shadow binding for a slot identified by (scope_type, scope_target_id,
+        mode). If a binding already exists for the slot, it is replaced. The binding ID
+        is stable per slot and survives replacements. To replace the active binding,
+        activate a policy set version through the policy-sets API.
 
         Args:
           mode: Binding mode

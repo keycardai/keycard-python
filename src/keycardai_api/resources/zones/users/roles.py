@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from typing import List, Union
+from typing import List
 from typing_extensions import Literal
 
 import httpx
@@ -26,6 +26,8 @@ __all__ = ["RolesResource", "AsyncRolesResource"]
 
 
 class RolesResource(SyncAPIResource):
+    """Manage role assignments for users in a zone."""
+
     @cached_property
     def with_raw_response(self) -> RolesResourceWithRawResponse:
         """
@@ -52,8 +54,8 @@ class RolesResource(SyncAPIResource):
         zone_id: str,
         after: str | Omit = omit,
         before: str | Omit = omit,
-        expand: Union[Literal["total_count"], List[Literal["total_count"]]] | Omit = omit,
-        filter_scope_id: Union[str, SequenceNotStr[str]] | Omit = omit,
+        expand: List[Literal["total_count"]] | Omit = omit,
+        filter_scope_id: SequenceNotStr[str] | Omit = omit,
         filter_scoped: bool | Omit = omit,
         limit: int | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
@@ -73,18 +75,6 @@ class RolesResource(SyncAPIResource):
         targets resolves in a fixed number of requests.
 
         Args:
-          after: Cursor for forward pagination
-
-          before: Cursor for backward pagination
-
-          filter_scope_id: Restrict results to assignments scoped to this target ID (e.g. a zone ID).
-              Repeatable, max 100; values are OR'd. Unscoped assignments never match.
-
-          filter_scoped: `false` keeps only unscoped assignments (those applying to the zone itself, e.g.
-              an org role); `true` keeps only scoped ones. Omit to list both.
-
-          limit: Maximum number of items to return
-
           extra_headers: Send extra headers
 
           extra_query: Add additional query parameters to the request
@@ -216,10 +206,6 @@ class RolesResource(SyncAPIResource):
         grant was created with, or omit both to revoke the unscoped grant.
 
         Args:
-          scope_id: Scope target of the grant to revoke. Provide together with scope_type.
-
-          scope_type: Scope kind of the grant to revoke. Provide together with scope_id.
-
           extra_headers: Send extra headers
 
           extra_query: Add additional query parameters to the request
@@ -257,6 +243,8 @@ class RolesResource(SyncAPIResource):
 
 
 class AsyncRolesResource(AsyncAPIResource):
+    """Manage role assignments for users in a zone."""
+
     @cached_property
     def with_raw_response(self) -> AsyncRolesResourceWithRawResponse:
         """
@@ -283,8 +271,8 @@ class AsyncRolesResource(AsyncAPIResource):
         zone_id: str,
         after: str | Omit = omit,
         before: str | Omit = omit,
-        expand: Union[Literal["total_count"], List[Literal["total_count"]]] | Omit = omit,
-        filter_scope_id: Union[str, SequenceNotStr[str]] | Omit = omit,
+        expand: List[Literal["total_count"]] | Omit = omit,
+        filter_scope_id: SequenceNotStr[str] | Omit = omit,
         filter_scoped: bool | Omit = omit,
         limit: int | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
@@ -304,18 +292,6 @@ class AsyncRolesResource(AsyncAPIResource):
         targets resolves in a fixed number of requests.
 
         Args:
-          after: Cursor for forward pagination
-
-          before: Cursor for backward pagination
-
-          filter_scope_id: Restrict results to assignments scoped to this target ID (e.g. a zone ID).
-              Repeatable, max 100; values are OR'd. Unscoped assignments never match.
-
-          filter_scoped: `false` keeps only unscoped assignments (those applying to the zone itself, e.g.
-              an org role); `true` keeps only scoped ones. Omit to list both.
-
-          limit: Maximum number of items to return
-
           extra_headers: Send extra headers
 
           extra_query: Add additional query parameters to the request
@@ -447,10 +423,6 @@ class AsyncRolesResource(AsyncAPIResource):
         grant was created with, or omit both to revoke the unscoped grant.
 
         Args:
-          scope_id: Scope target of the grant to revoke. Provide together with scope_type.
-
-          scope_type: Scope kind of the grant to revoke. Provide together with scope_id.
-
           extra_headers: Send extra headers
 
           extra_query: Add additional query parameters to the request
