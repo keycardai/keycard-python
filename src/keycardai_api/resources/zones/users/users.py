@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from typing import List, Union
+from typing import List
 from typing_extensions import Literal
 
 import httpx
@@ -27,8 +27,9 @@ from ...._response import (
 )
 from ....types.zones import user_list_params, user_update_params, user_retrieve_params
 from ...._base_client import make_request_options
-from ....types.zones.user import User
 from ....types.zones.user_list_response import UserListResponse
+from ....types.zones.user_update_response import UserUpdateResponse
+from ....types.zones.user_retrieve_response import UserRetrieveResponse
 
 __all__ = ["UsersResource", "AsyncUsersResource"]
 
@@ -36,6 +37,7 @@ __all__ = ["UsersResource", "AsyncUsersResource"]
 class UsersResource(SyncAPIResource):
     @cached_property
     def roles(self) -> RolesResource:
+        """Manage role assignments for users in a zone."""
         return RolesResource(self._client)
 
     @cached_property
@@ -62,7 +64,7 @@ class UsersResource(SyncAPIResource):
         id: str,
         *,
         zone_id: str,
-        expand: Union[Literal["role-assignments", "groups"], List[Literal["role-assignments", "groups"]]] | Omit = omit,
+        expand: List[Literal["role-assignments", "groups", "credentials", "credentials.provider"]] | Omit = omit,
         role_source: Literal["user", "group", "all"] | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
@@ -70,19 +72,19 @@ class UsersResource(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
-    ) -> User:
+    ) -> UserRetrieveResponse:
         """Returns details of a specific user by user ID.
 
         Use `expand[]=role-assignments`
         for the user's structured role grants and `expand[]=groups` for the user's group
         memberships. Role grants are direct only by default, each tagged with `source`;
-        use `role_source=all` to also include group-inherited.
+        use `role_source=all` to also include group-inherited. Use
+        `expand[]=credentials` to include the user's authentication credentials without
+        inlining providers, or `expand[]=credentials.provider` to also inline the full
+        identity provider on each federation credential. Both credential expansions are
+        deprecated: use `GET /zones/{zoneId}/users/{id}/credentials` instead.
 
         Args:
-          role_source: Selects which grants `expand[]=role-assignments` returns, tagging each with
-              `source`: `user` (direct only, the default), `group` (group-inherited only), or
-              `all` (both direct and group-inherited). Requires `expand[]=role-assignments`.
-
           extra_headers: Send extra headers
 
           extra_query: Add additional query parameters to the request
@@ -110,7 +112,7 @@ class UsersResource(SyncAPIResource):
                     user_retrieve_params.UserRetrieveParams,
                 ),
             ),
-            cast_to=User,
+            cast_to=UserRetrieveResponse,
         )
 
     def update(
@@ -126,7 +128,7 @@ class UsersResource(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
-    ) -> User:
+    ) -> UserUpdateResponse:
         """
         Update a user
 
@@ -160,7 +162,7 @@ class UsersResource(SyncAPIResource):
             options=make_request_options(
                 extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
             ),
-            cast_to=User,
+            cast_to=UserUpdateResponse,
         )
 
     def list(
@@ -169,7 +171,7 @@ class UsersResource(SyncAPIResource):
         *,
         after: str | Omit = omit,
         before: str | Omit = omit,
-        expand: Union[
+        expand: List[
             Literal[
                 "total_count",
                 "session_count",
@@ -178,32 +180,23 @@ class UsersResource(SyncAPIResource):
                 "groups",
                 "credentials",
                 "credentials.provider",
-            ],
-            List[
-                Literal[
-                    "total_count",
-                    "session_count",
-                    "grant_count",
-                    "role-assignments",
-                    "groups",
-                    "credentials",
-                    "credentials.provider",
-                ]
-            ],
+            ]
         ]
         | Omit = omit,
-        filter_email: Union[str, SequenceNotStr[str]] | Omit = omit,
+        filter_email: SequenceNotStr[str] | Omit = omit,
         filter_external: bool | Omit = omit,
-        filter_groups: Union[str, SequenceNotStr[str]] | Omit = omit,
-        filter_id: Union[str, SequenceNotStr[str]] | Omit = omit,
-        filter_identifier: Union[str, SequenceNotStr[str]] | Omit = omit,
-        filter_issuer: Union[str, SequenceNotStr[str]] | Omit = omit,
-        filter_role: Union[str, SequenceNotStr[str]] | Omit = omit,
-        filter_subject: Union[str, SequenceNotStr[str]] | Omit = omit,
+        filter_groups: SequenceNotStr[str] | Omit = omit,
+        filter_id: SequenceNotStr[str] | Omit = omit,
+        filter_identifier: SequenceNotStr[str] | Omit = omit,
+        filter_issuer: SequenceNotStr[str] | Omit = omit,
+        filter_role_scope: Literal["unscoped", "scoped"] | Omit = omit,
+        filter_role: SequenceNotStr[str] | Omit = omit,
+        filter_role_ne: SequenceNotStr[str] | Omit = omit,
+        filter_subject: SequenceNotStr[str] | Omit = omit,
         limit: int | Omit = omit,
-        query: Union[str, SequenceNotStr[str]] | Omit = omit,
-        query_email: Union[str, SequenceNotStr[str]] | Omit = omit,
-        query_subject: Union[str, SequenceNotStr[str]] | Omit = omit,
+        query: SequenceNotStr[str] | Omit = omit,
+        query_email: SequenceNotStr[str] | Omit = omit,
+        query_subject: SequenceNotStr[str] | Omit = omit,
         role_source: Literal["user", "group", "all"] | Omit = omit,
         sort: str | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
@@ -226,62 +219,27 @@ class UsersResource(SyncAPIResource):
         memberships, `expand[]=credentials` to include each user's authentication
         credentials (each with its `provider_id`), and `expand[]=credentials.provider`
         to additionally inline the full identity provider on each federation credential.
-        Filter by exact email via `filter[email]` and by exact identifier via
+        The `credentials` and `credentials.provider` expansions are deprecated: read a
+        user's credentials from `GET /zones/{zoneId}/users/{id}/credentials`. Filter by
+        exact email via `filter[email]` and by exact identifier via
         `filter[identifier]`; restrict to members of a group via `filter[groups]`
-        (repeatable, OR'd across values); restrict to users directly granted a role via
+        (repeatable, OR'd across values); restrict to users granted a role via
         `filter[role]` (role identifier, repeatable up to 100, OR'd across values;
-        group-inherited grants do not match); pass `filter[external]=false` for only
-        users managed in Keycard or `filter[external]=true` for only users provisioned
-        by an external directory (omit to list both); match exactly on the user's
-        `subject` and `issuer` via `filter[subject]` and `filter[issuer]` (each
-        repeatable and OR'd across values; AND'd with each other); search via
-        `query[email]` / `query[subject]` / `query[]` (substring match, OR'd across
-        repeated values). `query[]` matches against email and the user's `subject`. Pass
-        `filter[id]` (repeatable, max 100) to restrict results to a known set of users —
-        mutually exclusive with `after`/`before` (returns 400 if combined). When
-        `filter[id]` is set, `limit` is ignored and the response contains every
-        requested user that exists in the zone, in a single page. IDs not in the zone
-        are silently omitted.
+        matches direct grants by default — pass `role_source=group` or `role_source=all`
+        for group-inherited grants, and `filter[role_scope]=unscoped|scoped` to restrict
+        by grant scope); pass `filter[external]=false` for only users managed in Keycard
+        or `filter[external]=true` for only users provisioned by an external directory
+        (omit to list both); match exactly on the user's `subject` and `issuer` via
+        `filter[subject]` and `filter[issuer]` (each repeatable and OR'd across values;
+        AND'd with each other); search via `query[email]` / `query[subject]` / `query[]`
+        (substring match, OR'd across repeated values). `query[]` matches against email
+        and the user's `subject`. Pass `filter[id]` (repeatable, max 100) to restrict
+        results to a known set of users — mutually exclusive with `after`/`before`
+        (returns 400 if combined). When `filter[id]` is set, `limit` is ignored and the
+        response contains every requested user that exists in the zone, in a single
+        page. IDs not in the zone are silently omitted.
 
         Args:
-          after: Cursor for forward pagination
-
-          before: Cursor for backward pagination
-
-          filter_email: Filter by exact email address
-
-          filter_external: Filter by source: `false` for users managed in Keycard, `true` for users
-              provisioned by an external directory. Omit to list both.
-
-          filter_groups: Restrict to members of this group (by group ID). Repeatable; OR'd across values.
-
-          filter_id: Restrict results to users with this publicId. Repeatable, max 100. Mutually
-              exclusive with after/before.
-
-          filter_identifier: Filter by exact user identifier
-
-          filter_issuer: Filter by exact `issuer`. Repeatable; OR'd across values.
-
-          filter_role: Restrict to users directly granted this role (by role identifier). Repeatable,
-              max 100; OR'd across values. Group-inherited grants do not match.
-
-          filter_subject: Filter by exact `subject`. Repeatable; OR'd across values.
-
-          limit: Maximum number of items to return
-
-          query: Search across email and the user's `subject` (substring match)
-
-          query_email: Search by email (substring match)
-
-          query_subject: Search by the user's `subject` (substring match)
-
-          role_source: Selects which grants `expand[]=role-assignments` returns, tagging each with
-              `source`: `user` (direct only, the default), `group` (group-inherited only), or
-              `all` (both direct and group-inherited). Requires `expand[]=role-assignments`.
-
-          sort: Comma-separated sort fields. Prefix with - for descending. Allowed: created_at,
-              email, authenticated_at
-
           extra_headers: Send extra headers
 
           extra_query: Add additional query parameters to the request
@@ -310,7 +268,9 @@ class UsersResource(SyncAPIResource):
                         "filter_id": filter_id,
                         "filter_identifier": filter_identifier,
                         "filter_issuer": filter_issuer,
+                        "filter_role_scope": filter_role_scope,
                         "filter_role": filter_role,
+                        "filter_role_ne": filter_role_ne,
                         "filter_subject": filter_subject,
                         "limit": limit,
                         "query": query,
@@ -366,6 +326,7 @@ class UsersResource(SyncAPIResource):
 class AsyncUsersResource(AsyncAPIResource):
     @cached_property
     def roles(self) -> AsyncRolesResource:
+        """Manage role assignments for users in a zone."""
         return AsyncRolesResource(self._client)
 
     @cached_property
@@ -392,7 +353,7 @@ class AsyncUsersResource(AsyncAPIResource):
         id: str,
         *,
         zone_id: str,
-        expand: Union[Literal["role-assignments", "groups"], List[Literal["role-assignments", "groups"]]] | Omit = omit,
+        expand: List[Literal["role-assignments", "groups", "credentials", "credentials.provider"]] | Omit = omit,
         role_source: Literal["user", "group", "all"] | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
@@ -400,19 +361,19 @@ class AsyncUsersResource(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
-    ) -> User:
+    ) -> UserRetrieveResponse:
         """Returns details of a specific user by user ID.
 
         Use `expand[]=role-assignments`
         for the user's structured role grants and `expand[]=groups` for the user's group
         memberships. Role grants are direct only by default, each tagged with `source`;
-        use `role_source=all` to also include group-inherited.
+        use `role_source=all` to also include group-inherited. Use
+        `expand[]=credentials` to include the user's authentication credentials without
+        inlining providers, or `expand[]=credentials.provider` to also inline the full
+        identity provider on each federation credential. Both credential expansions are
+        deprecated: use `GET /zones/{zoneId}/users/{id}/credentials` instead.
 
         Args:
-          role_source: Selects which grants `expand[]=role-assignments` returns, tagging each with
-              `source`: `user` (direct only, the default), `group` (group-inherited only), or
-              `all` (both direct and group-inherited). Requires `expand[]=role-assignments`.
-
           extra_headers: Send extra headers
 
           extra_query: Add additional query parameters to the request
@@ -440,7 +401,7 @@ class AsyncUsersResource(AsyncAPIResource):
                     user_retrieve_params.UserRetrieveParams,
                 ),
             ),
-            cast_to=User,
+            cast_to=UserRetrieveResponse,
         )
 
     async def update(
@@ -456,7 +417,7 @@ class AsyncUsersResource(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
-    ) -> User:
+    ) -> UserUpdateResponse:
         """
         Update a user
 
@@ -490,7 +451,7 @@ class AsyncUsersResource(AsyncAPIResource):
             options=make_request_options(
                 extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
             ),
-            cast_to=User,
+            cast_to=UserUpdateResponse,
         )
 
     async def list(
@@ -499,7 +460,7 @@ class AsyncUsersResource(AsyncAPIResource):
         *,
         after: str | Omit = omit,
         before: str | Omit = omit,
-        expand: Union[
+        expand: List[
             Literal[
                 "total_count",
                 "session_count",
@@ -508,32 +469,23 @@ class AsyncUsersResource(AsyncAPIResource):
                 "groups",
                 "credentials",
                 "credentials.provider",
-            ],
-            List[
-                Literal[
-                    "total_count",
-                    "session_count",
-                    "grant_count",
-                    "role-assignments",
-                    "groups",
-                    "credentials",
-                    "credentials.provider",
-                ]
-            ],
+            ]
         ]
         | Omit = omit,
-        filter_email: Union[str, SequenceNotStr[str]] | Omit = omit,
+        filter_email: SequenceNotStr[str] | Omit = omit,
         filter_external: bool | Omit = omit,
-        filter_groups: Union[str, SequenceNotStr[str]] | Omit = omit,
-        filter_id: Union[str, SequenceNotStr[str]] | Omit = omit,
-        filter_identifier: Union[str, SequenceNotStr[str]] | Omit = omit,
-        filter_issuer: Union[str, SequenceNotStr[str]] | Omit = omit,
-        filter_role: Union[str, SequenceNotStr[str]] | Omit = omit,
-        filter_subject: Union[str, SequenceNotStr[str]] | Omit = omit,
+        filter_groups: SequenceNotStr[str] | Omit = omit,
+        filter_id: SequenceNotStr[str] | Omit = omit,
+        filter_identifier: SequenceNotStr[str] | Omit = omit,
+        filter_issuer: SequenceNotStr[str] | Omit = omit,
+        filter_role_scope: Literal["unscoped", "scoped"] | Omit = omit,
+        filter_role: SequenceNotStr[str] | Omit = omit,
+        filter_role_ne: SequenceNotStr[str] | Omit = omit,
+        filter_subject: SequenceNotStr[str] | Omit = omit,
         limit: int | Omit = omit,
-        query: Union[str, SequenceNotStr[str]] | Omit = omit,
-        query_email: Union[str, SequenceNotStr[str]] | Omit = omit,
-        query_subject: Union[str, SequenceNotStr[str]] | Omit = omit,
+        query: SequenceNotStr[str] | Omit = omit,
+        query_email: SequenceNotStr[str] | Omit = omit,
+        query_subject: SequenceNotStr[str] | Omit = omit,
         role_source: Literal["user", "group", "all"] | Omit = omit,
         sort: str | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
@@ -556,62 +508,27 @@ class AsyncUsersResource(AsyncAPIResource):
         memberships, `expand[]=credentials` to include each user's authentication
         credentials (each with its `provider_id`), and `expand[]=credentials.provider`
         to additionally inline the full identity provider on each federation credential.
-        Filter by exact email via `filter[email]` and by exact identifier via
+        The `credentials` and `credentials.provider` expansions are deprecated: read a
+        user's credentials from `GET /zones/{zoneId}/users/{id}/credentials`. Filter by
+        exact email via `filter[email]` and by exact identifier via
         `filter[identifier]`; restrict to members of a group via `filter[groups]`
-        (repeatable, OR'd across values); restrict to users directly granted a role via
+        (repeatable, OR'd across values); restrict to users granted a role via
         `filter[role]` (role identifier, repeatable up to 100, OR'd across values;
-        group-inherited grants do not match); pass `filter[external]=false` for only
-        users managed in Keycard or `filter[external]=true` for only users provisioned
-        by an external directory (omit to list both); match exactly on the user's
-        `subject` and `issuer` via `filter[subject]` and `filter[issuer]` (each
-        repeatable and OR'd across values; AND'd with each other); search via
-        `query[email]` / `query[subject]` / `query[]` (substring match, OR'd across
-        repeated values). `query[]` matches against email and the user's `subject`. Pass
-        `filter[id]` (repeatable, max 100) to restrict results to a known set of users —
-        mutually exclusive with `after`/`before` (returns 400 if combined). When
-        `filter[id]` is set, `limit` is ignored and the response contains every
-        requested user that exists in the zone, in a single page. IDs not in the zone
-        are silently omitted.
+        matches direct grants by default — pass `role_source=group` or `role_source=all`
+        for group-inherited grants, and `filter[role_scope]=unscoped|scoped` to restrict
+        by grant scope); pass `filter[external]=false` for only users managed in Keycard
+        or `filter[external]=true` for only users provisioned by an external directory
+        (omit to list both); match exactly on the user's `subject` and `issuer` via
+        `filter[subject]` and `filter[issuer]` (each repeatable and OR'd across values;
+        AND'd with each other); search via `query[email]` / `query[subject]` / `query[]`
+        (substring match, OR'd across repeated values). `query[]` matches against email
+        and the user's `subject`. Pass `filter[id]` (repeatable, max 100) to restrict
+        results to a known set of users — mutually exclusive with `after`/`before`
+        (returns 400 if combined). When `filter[id]` is set, `limit` is ignored and the
+        response contains every requested user that exists in the zone, in a single
+        page. IDs not in the zone are silently omitted.
 
         Args:
-          after: Cursor for forward pagination
-
-          before: Cursor for backward pagination
-
-          filter_email: Filter by exact email address
-
-          filter_external: Filter by source: `false` for users managed in Keycard, `true` for users
-              provisioned by an external directory. Omit to list both.
-
-          filter_groups: Restrict to members of this group (by group ID). Repeatable; OR'd across values.
-
-          filter_id: Restrict results to users with this publicId. Repeatable, max 100. Mutually
-              exclusive with after/before.
-
-          filter_identifier: Filter by exact user identifier
-
-          filter_issuer: Filter by exact `issuer`. Repeatable; OR'd across values.
-
-          filter_role: Restrict to users directly granted this role (by role identifier). Repeatable,
-              max 100; OR'd across values. Group-inherited grants do not match.
-
-          filter_subject: Filter by exact `subject`. Repeatable; OR'd across values.
-
-          limit: Maximum number of items to return
-
-          query: Search across email and the user's `subject` (substring match)
-
-          query_email: Search by email (substring match)
-
-          query_subject: Search by the user's `subject` (substring match)
-
-          role_source: Selects which grants `expand[]=role-assignments` returns, tagging each with
-              `source`: `user` (direct only, the default), `group` (group-inherited only), or
-              `all` (both direct and group-inherited). Requires `expand[]=role-assignments`.
-
-          sort: Comma-separated sort fields. Prefix with - for descending. Allowed: created_at,
-              email, authenticated_at
-
           extra_headers: Send extra headers
 
           extra_query: Add additional query parameters to the request
@@ -640,7 +557,9 @@ class AsyncUsersResource(AsyncAPIResource):
                         "filter_id": filter_id,
                         "filter_identifier": filter_identifier,
                         "filter_issuer": filter_issuer,
+                        "filter_role_scope": filter_role_scope,
                         "filter_role": filter_role,
+                        "filter_role_ne": filter_role_ne,
                         "filter_subject": filter_subject,
                         "limit": limit,
                         "query": query,
@@ -712,6 +631,7 @@ class UsersResourceWithRawResponse:
 
     @cached_property
     def roles(self) -> RolesResourceWithRawResponse:
+        """Manage role assignments for users in a zone."""
         return RolesResourceWithRawResponse(self._users.roles)
 
 
@@ -734,6 +654,7 @@ class AsyncUsersResourceWithRawResponse:
 
     @cached_property
     def roles(self) -> AsyncRolesResourceWithRawResponse:
+        """Manage role assignments for users in a zone."""
         return AsyncRolesResourceWithRawResponse(self._users.roles)
 
 
@@ -756,6 +677,7 @@ class UsersResourceWithStreamingResponse:
 
     @cached_property
     def roles(self) -> RolesResourceWithStreamingResponse:
+        """Manage role assignments for users in a zone."""
         return RolesResourceWithStreamingResponse(self._users.roles)
 
 
@@ -778,4 +700,5 @@ class AsyncUsersResourceWithStreamingResponse:
 
     @cached_property
     def roles(self) -> AsyncRolesResourceWithStreamingResponse:
+        """Manage role assignments for users in a zone."""
         return AsyncRolesResourceWithStreamingResponse(self._users.roles)

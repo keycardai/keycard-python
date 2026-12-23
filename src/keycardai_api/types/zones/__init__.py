@@ -53,6 +53,7 @@ from .secret_create_params import SecretCreateParams as SecretCreateParams
 from .secret_list_response import SecretListResponse as SecretListResponse
 from .secret_update_params import SecretUpdateParams as SecretUpdateParams
 from .user_retrieve_params import UserRetrieveParams as UserRetrieveParams
+from .user_update_response import UserUpdateResponse as UserUpdateResponse
 from .attestation_statement import AttestationStatement as AttestationStatement
 from .group_retrieve_params import GroupRetrieveParams as GroupRetrieveParams
 from .metadata_update_param import MetadataUpdateParam as MetadataUpdateParam
@@ -68,6 +69,7 @@ from .resource_list_response import ResourceListResponse as ResourceListResponse
 from .resource_update_params import ResourceUpdateParams as ResourceUpdateParams
 from .secret_password_fields import SecretPasswordFields as SecretPasswordFields
 from .user_agent_list_params import UserAgentListParams as UserAgentListParams
+from .user_retrieve_response import UserRetrieveResponse as UserRetrieveResponse
 from .application_list_params import ApplicationListParams as ApplicationListParams
 from .policy_set_clone_params import PolicySetCloneParams as PolicySetCloneParams
 from .policy_set_with_binding import PolicySetWithBinding as PolicySetWithBinding
