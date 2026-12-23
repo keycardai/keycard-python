@@ -15,7 +15,5 @@ class RoleRevokeParams(TypedDict, total=False):
     user_id: Required[Annotated[str, PropertyInfo(alias="userId")]]
 
     scope_id: str
-    """Scope target of the grant to revoke. Provide together with scope_type."""
 
     scope_type: str
-    """Scope kind of the grant to revoke. Provide together with scope_id."""

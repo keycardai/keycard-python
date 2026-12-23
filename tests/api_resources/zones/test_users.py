@@ -9,7 +9,11 @@ import pytest
 
 from tests.utils import assert_matches_type
 from keycardai_api import KeycardAPI, AsyncKeycardAPI
-from keycardai_api.types.zones import User, UserListResponse
+from keycardai_api.types.zones import (
+    UserListResponse,
+    UserUpdateResponse,
+    UserRetrieveResponse,
+)
 
 base_url = os.environ.get("TEST_API_BASE_URL", "http://127.0.0.1:4010")
 
@@ -24,7 +28,7 @@ class TestUsers:
             id="id",
             zone_id="zoneId",
         )
-        assert_matches_type(User, user, path=["response"])
+        assert_matches_type(UserRetrieveResponse, user, path=["response"])
 
     @pytest.mark.skip(reason="Mock server tests are disabled")
     @parametrize
@@ -32,10 +36,10 @@ class TestUsers:
         user = client.zones.users.retrieve(
             id="id",
             zone_id="zoneId",
-            expand="role-assignments",
+            expand=["role-assignments"],
             role_source="user",
         )
-        assert_matches_type(User, user, path=["response"])
+        assert_matches_type(UserRetrieveResponse, user, path=["response"])
 
     @pytest.mark.skip(reason="Mock server tests are disabled")
     @parametrize
@@ -48,7 +52,7 @@ class TestUsers:
         assert response.is_closed is True
         assert response.http_request.headers.get("X-Stainless-Lang") == "python"
         user = response.parse()
-        assert_matches_type(User, user, path=["response"])
+        assert_matches_type(UserRetrieveResponse, user, path=["response"])
 
     @pytest.mark.skip(reason="Mock server tests are disabled")
     @parametrize
@@ -61,7 +65,7 @@ class TestUsers:
             assert response.http_request.headers.get("X-Stainless-Lang") == "python"
 
             user = response.parse()
-            assert_matches_type(User, user, path=["response"])
+            assert_matches_type(UserRetrieveResponse, user, path=["response"])
 
         assert cast(Any, response.is_closed) is True
 
@@ -87,7 +91,7 @@ class TestUsers:
             id="id",
             zone_id="zoneId",
         )
-        assert_matches_type(User, user, path=["response"])
+        assert_matches_type(UserUpdateResponse, user, path=["response"])
 
     @pytest.mark.skip(reason="Mock server tests are disabled")
     @parametrize
@@ -98,7 +102,7 @@ class TestUsers:
             identifier="x",
             status="active",
         )
-        assert_matches_type(User, user, path=["response"])
+        assert_matches_type(UserUpdateResponse, user, path=["response"])
 
     @pytest.mark.skip(reason="Mock server tests are disabled")
     @parametrize
@@ -111,7 +115,7 @@ class TestUsers:
         assert response.is_closed is True
         assert response.http_request.headers.get("X-Stainless-Lang") == "python"
         user = response.parse()
-        assert_matches_type(User, user, path=["response"])
+        assert_matches_type(UserUpdateResponse, user, path=["response"])
 
     @pytest.mark.skip(reason="Mock server tests are disabled")
     @parametrize
@@ -124,7 +128,7 @@ class TestUsers:
             assert response.http_request.headers.get("X-Stainless-Lang") == "python"
 
             user = response.parse()
-            assert_matches_type(User, user, path=["response"])
+            assert_matches_type(UserUpdateResponse, user, path=["response"])
 
         assert cast(Any, response.is_closed) is True
 
@@ -156,23 +160,23 @@ class TestUsers:
     def test_method_list_with_all_params(self, client: KeycardAPI) -> None:
         user = client.zones.users.list(
             zone_id="zoneId",
-            after="x",
-            before="x",
-            expand="total_count",
-            filter_email="dev@stainless.com",
+            after="after",
+            before="before",
+            expand=["total_count"],
+            filter_email=["dev@stainless.com"],
             filter_external=True,
-            filter_groups="string",
-            filter_id="string",
-            filter_identifier="string",
-            filter_issuer="string",
+            filter_groups=["string"],
+            filter_id=["string"],
+            filter_identifier=["string"],
+            filter_issuer=["string"],
             filter_role_scope="unscoped",
-            filter_role="string",
-            filter_role_ne="string",
-            filter_subject="string",
+            filter_role=["string"],
+            filter_role_ne=["string"],
+            filter_subject=["string"],
             limit=1,
-            query="x",
-            query_email="x",
-            query_subject="x",
+            query=["x"],
+            query_email=["x"],
+            query_subject=["x"],
             role_source="user",
             sort="-authenticated_at,\t\r\r \tauthenticated_at,\n\t\ncreated_at",
         )
@@ -277,7 +281,7 @@ class TestAsyncUsers:
             id="id",
             zone_id="zoneId",
         )
-        assert_matches_type(User, user, path=["response"])
+        assert_matches_type(UserRetrieveResponse, user, path=["response"])
 
     @pytest.mark.skip(reason="Mock server tests are disabled")
     @parametrize
@@ -285,10 +289,10 @@ class TestAsyncUsers:
         user = await async_client.zones.users.retrieve(
             id="id",
             zone_id="zoneId",
-            expand="role-assignments",
+            expand=["role-assignments"],
             role_source="user",
         )
-        assert_matches_type(User, user, path=["response"])
+        assert_matches_type(UserRetrieveResponse, user, path=["response"])
 
     @pytest.mark.skip(reason="Mock server tests are disabled")
     @parametrize
@@ -301,7 +305,7 @@ class TestAsyncUsers:
         assert response.is_closed is True
         assert response.http_request.headers.get("X-Stainless-Lang") == "python"
         user = await response.parse()
-        assert_matches_type(User, user, path=["response"])
+        assert_matches_type(UserRetrieveResponse, user, path=["response"])
 
     @pytest.mark.skip(reason="Mock server tests are disabled")
     @parametrize
@@ -314,7 +318,7 @@ class TestAsyncUsers:
             assert response.http_request.headers.get("X-Stainless-Lang") == "python"
 
             user = await response.parse()
-            assert_matches_type(User, user, path=["response"])
+            assert_matches_type(UserRetrieveResponse, user, path=["response"])
 
         assert cast(Any, response.is_closed) is True
 
@@ -340,7 +344,7 @@ class TestAsyncUsers:
             id="id",
             zone_id="zoneId",
         )
-        assert_matches_type(User, user, path=["response"])
+        assert_matches_type(UserUpdateResponse, user, path=["response"])
 
     @pytest.mark.skip(reason="Mock server tests are disabled")
     @parametrize
@@ -351,7 +355,7 @@ class TestAsyncUsers:
             identifier="x",
             status="active",
         )
-        assert_matches_type(User, user, path=["response"])
+        assert_matches_type(UserUpdateResponse, user, path=["response"])
 
     @pytest.mark.skip(reason="Mock server tests are disabled")
     @parametrize
@@ -364,7 +368,7 @@ class TestAsyncUsers:
         assert response.is_closed is True
         assert response.http_request.headers.get("X-Stainless-Lang") == "python"
         user = await response.parse()
-        assert_matches_type(User, user, path=["response"])
+        assert_matches_type(UserUpdateResponse, user, path=["response"])
 
     @pytest.mark.skip(reason="Mock server tests are disabled")
     @parametrize
@@ -377,7 +381,7 @@ class TestAsyncUsers:
             assert response.http_request.headers.get("X-Stainless-Lang") == "python"
 
             user = await response.parse()
-            assert_matches_type(User, user, path=["response"])
+            assert_matches_type(UserUpdateResponse, user, path=["response"])
 
         assert cast(Any, response.is_closed) is True
 
@@ -409,23 +413,23 @@ class TestAsyncUsers:
     async def test_method_list_with_all_params(self, async_client: AsyncKeycardAPI) -> None:
         user = await async_client.zones.users.list(
             zone_id="zoneId",
-            after="x",
-            before="x",
-            expand="total_count",
-            filter_email="dev@stainless.com",
+            after="after",
+            before="before",
+            expand=["total_count"],
+            filter_email=["dev@stainless.com"],
             filter_external=True,
-            filter_groups="string",
-            filter_id="string",
-            filter_identifier="string",
-            filter_issuer="string",
+            filter_groups=["string"],
+            filter_id=["string"],
+            filter_identifier=["string"],
+            filter_issuer=["string"],
             filter_role_scope="unscoped",
-            filter_role="string",
-            filter_role_ne="string",
-            filter_subject="string",
+            filter_role=["string"],
+            filter_role_ne=["string"],
+            filter_subject=["string"],
             limit=1,
-            query="x",
-            query_email="x",
-            query_subject="x",
+            query=["x"],
+            query_email=["x"],
+            query_subject=["x"],
             role_source="user",
             sort="-authenticated_at,\t\r\r \tauthenticated_at,\n\t\ncreated_at",
         )
