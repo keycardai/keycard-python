@@ -10,8 +10,8 @@ import pytest
 from tests.utils import assert_matches_type
 from keycardai_api import KeycardAPI, AsyncKeycardAPI
 from keycardai_api.types.zones.users import (
+    RoleAssignment,
     RoleListResponse,
-    RoleAssignResponse,
 )
 
 base_url = os.environ.get("TEST_API_BASE_URL", "http://127.0.0.1:4010")
@@ -94,7 +94,7 @@ class TestRoles:
             user_id="userId",
             zone_id="zoneId",
         )
-        assert_matches_type(RoleAssignResponse, role, path=["response"])
+        assert_matches_type(RoleAssignment, role, path=["response"])
 
     @pytest.mark.skip(reason="Mock server tests are disabled")
     @parametrize
@@ -108,7 +108,7 @@ class TestRoles:
             scope_id="x",
             scope_type="x",
         )
-        assert_matches_type(RoleAssignResponse, role, path=["response"])
+        assert_matches_type(RoleAssignment, role, path=["response"])
 
     @pytest.mark.skip(reason="Mock server tests are disabled")
     @parametrize
@@ -121,7 +121,7 @@ class TestRoles:
         assert response.is_closed is True
         assert response.http_request.headers.get("X-Stainless-Lang") == "python"
         role = response.parse()
-        assert_matches_type(RoleAssignResponse, role, path=["response"])
+        assert_matches_type(RoleAssignment, role, path=["response"])
 
     @pytest.mark.skip(reason="Mock server tests are disabled")
     @parametrize
@@ -134,7 +134,7 @@ class TestRoles:
             assert response.http_request.headers.get("X-Stainless-Lang") == "python"
 
             role = response.parse()
-            assert_matches_type(RoleAssignResponse, role, path=["response"])
+            assert_matches_type(RoleAssignment, role, path=["response"])
 
         assert cast(Any, response.is_closed) is True
 
@@ -309,7 +309,7 @@ class TestAsyncRoles:
             user_id="userId",
             zone_id="zoneId",
         )
-        assert_matches_type(RoleAssignResponse, role, path=["response"])
+        assert_matches_type(RoleAssignment, role, path=["response"])
 
     @pytest.mark.skip(reason="Mock server tests are disabled")
     @parametrize
@@ -323,7 +323,7 @@ class TestAsyncRoles:
             scope_id="x",
             scope_type="x",
         )
-        assert_matches_type(RoleAssignResponse, role, path=["response"])
+        assert_matches_type(RoleAssignment, role, path=["response"])
 
     @pytest.mark.skip(reason="Mock server tests are disabled")
     @parametrize
@@ -336,7 +336,7 @@ class TestAsyncRoles:
         assert response.is_closed is True
         assert response.http_request.headers.get("X-Stainless-Lang") == "python"
         role = await response.parse()
-        assert_matches_type(RoleAssignResponse, role, path=["response"])
+        assert_matches_type(RoleAssignment, role, path=["response"])
 
     @pytest.mark.skip(reason="Mock server tests are disabled")
     @parametrize
@@ -349,7 +349,7 @@ class TestAsyncRoles:
             assert response.http_request.headers.get("X-Stainless-Lang") == "python"
 
             role = await response.parse()
-            assert_matches_type(RoleAssignResponse, role, path=["response"])
+            assert_matches_type(RoleAssignment, role, path=["response"])
 
         assert cast(Any, response.is_closed) is True
 

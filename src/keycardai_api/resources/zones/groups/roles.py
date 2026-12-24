@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from typing import List, Union
+from typing import List
 from typing_extensions import Literal
 
 import httpx
@@ -26,6 +26,10 @@ __all__ = ["RolesResource", "AsyncRolesResource"]
 
 
 class RolesResource(SyncAPIResource):
+    """
+    Manage groups, memberships, and group role assignments in zones and organizations.
+    """
+
     @cached_property
     def with_raw_response(self) -> RolesResourceWithRawResponse:
         """
@@ -52,9 +56,9 @@ class RolesResource(SyncAPIResource):
         zone_id: str,
         after: str | Omit = omit,
         before: str | Omit = omit,
-        expand: Union[Literal["total_count"], List[Literal["total_count"]]] | Omit = omit,
-        filter_id: Union[str, SequenceNotStr[str]] | Omit = omit,
-        filter_scope_id: Union[str, SequenceNotStr[str]] | Omit = omit,
+        expand: List[Literal["total_count"]] | Omit = omit,
+        filter_id: SequenceNotStr[str] | Omit = omit,
+        filter_scope_id: SequenceNotStr[str] | Omit = omit,
         filter_scoped: bool | Omit = omit,
         limit: int | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
@@ -267,6 +271,10 @@ class RolesResource(SyncAPIResource):
 
 
 class AsyncRolesResource(AsyncAPIResource):
+    """
+    Manage groups, memberships, and group role assignments in zones and organizations.
+    """
+
     @cached_property
     def with_raw_response(self) -> AsyncRolesResourceWithRawResponse:
         """
@@ -293,9 +301,9 @@ class AsyncRolesResource(AsyncAPIResource):
         zone_id: str,
         after: str | Omit = omit,
         before: str | Omit = omit,
-        expand: Union[Literal["total_count"], List[Literal["total_count"]]] | Omit = omit,
-        filter_id: Union[str, SequenceNotStr[str]] | Omit = omit,
-        filter_scope_id: Union[str, SequenceNotStr[str]] | Omit = omit,
+        expand: List[Literal["total_count"]] | Omit = omit,
+        filter_id: SequenceNotStr[str] | Omit = omit,
+        filter_scope_id: SequenceNotStr[str] | Omit = omit,
         filter_scoped: bool | Omit = omit,
         limit: int | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.

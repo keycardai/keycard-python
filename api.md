@@ -181,18 +181,13 @@ Methods:
 Types:
 
 ```python
-from keycardai_api.types.zones import (
-    User,
-    UserRetrieveResponse,
-    UserUpdateResponse,
-    UserListResponse,
-)
+from keycardai_api.types.zones import User, UserListResponse
 ```
 
 Methods:
 
-- <code title="get /zones/{zoneId}/users/{id}">client.zones.users.<a href="./src/keycardai_api/resources/zones/users/users.py">retrieve</a>(id, \*, zone_id, \*\*<a href="src/keycardai_api/types/zones/user_retrieve_params.py">params</a>) -> <a href="./src/keycardai_api/types/zones/user_retrieve_response.py">UserRetrieveResponse</a></code>
-- <code title="patch /zones/{zoneId}/users/{id}">client.zones.users.<a href="./src/keycardai_api/resources/zones/users/users.py">update</a>(id, \*, zone_id, \*\*<a href="src/keycardai_api/types/zones/user_update_params.py">params</a>) -> <a href="./src/keycardai_api/types/zones/user_update_response.py">UserUpdateResponse</a></code>
+- <code title="get /zones/{zoneId}/users/{id}">client.zones.users.<a href="./src/keycardai_api/resources/zones/users/users.py">retrieve</a>(id, \*, zone_id, \*\*<a href="src/keycardai_api/types/zones/user_retrieve_params.py">params</a>) -> <a href="./src/keycardai_api/types/zones/user.py">User</a></code>
+- <code title="patch /zones/{zoneId}/users/{id}">client.zones.users.<a href="./src/keycardai_api/resources/zones/users/users.py">update</a>(id, \*, zone_id, \*\*<a href="src/keycardai_api/types/zones/user_update_params.py">params</a>) -> <a href="./src/keycardai_api/types/zones/user.py">User</a></code>
 - <code title="get /zones/{zoneId}/users">client.zones.users.<a href="./src/keycardai_api/resources/zones/users/users.py">list</a>(zone_id, \*\*<a href="src/keycardai_api/types/zones/user_list_params.py">params</a>) -> <a href="./src/keycardai_api/types/zones/user_list_response.py">UserListResponse</a></code>
 - <code title="delete /zones/{zoneId}/users/{id}">client.zones.users.<a href="./src/keycardai_api/resources/zones/users/users.py">delete</a>(id, \*, zone_id) -> None</code>
 
@@ -201,18 +196,13 @@ Methods:
 Types:
 
 ```python
-from keycardai_api.types.zones.users import (
-    RoleAssignment,
-    RoleAssignmentCreate,
-    RoleListResponse,
-    RoleAssignResponse,
-)
+from keycardai_api.types.zones.users import RoleAssignment, RoleAssignmentCreate, RoleListResponse
 ```
 
 Methods:
 
 - <code title="get /zones/{zoneId}/users/{userId}/roles">client.zones.users.roles.<a href="./src/keycardai_api/resources/zones/users/roles.py">list</a>(user_id, \*, zone_id, \*\*<a href="src/keycardai_api/types/zones/users/role_list_params.py">params</a>) -> <a href="./src/keycardai_api/types/zones/users/role_list_response.py">RoleListResponse</a></code>
-- <code title="post /zones/{zoneId}/users/{userId}/roles">client.zones.users.roles.<a href="./src/keycardai_api/resources/zones/users/roles.py">assign</a>(user_id, \*, zone_id, \*\*<a href="src/keycardai_api/types/zones/users/role_assign_params.py">params</a>) -> <a href="./src/keycardai_api/types/zones/users/role_assign_response.py">RoleAssignResponse</a></code>
+- <code title="post /zones/{zoneId}/users/{userId}/roles">client.zones.users.roles.<a href="./src/keycardai_api/resources/zones/users/roles.py">assign</a>(user_id, \*, zone_id, \*\*<a href="src/keycardai_api/types/zones/users/role_assign_params.py">params</a>) -> <a href="./src/keycardai_api/types/zones/users/role_assignment.py">RoleAssignment</a></code>
 - <code title="delete /zones/{zoneId}/users/{userId}/roles/{roleId}">client.zones.users.roles.<a href="./src/keycardai_api/resources/zones/users/roles.py">revoke</a>(role_id, \*, zone_id, user_id, \*\*<a href="src/keycardai_api/types/zones/users/role_revoke_params.py">params</a>) -> None</code>
 
 ## Roles

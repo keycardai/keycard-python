@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from typing import List, Union
+from typing import List
 from typing_extensions import Literal, Required, Annotated, TypedDict
 
 from ...._types import SequenceNotStr
@@ -20,15 +20,15 @@ class RoleListParams(TypedDict, total=False):
     before: str
     """Cursor for backward pagination"""
 
-    expand: Annotated[Union[Literal["total_count"], List[Literal["total_count"]]], PropertyInfo(alias="expand[]")]
+    expand: List[Literal["total_count"]]
 
-    filter_id: Annotated[Union[str, SequenceNotStr[str]], PropertyInfo(alias="filter[id]")]
+    filter_id: Annotated[SequenceNotStr[str], PropertyInfo(alias="filter[id]")]
     """Restrict results to the role assignment with this ID.
 
     Repeatable, max 100. Mutually exclusive with after/before.
     """
 
-    filter_scope_id: Annotated[Union[str, SequenceNotStr[str]], PropertyInfo(alias="filter[scope_id]")]
+    filter_scope_id: Annotated[SequenceNotStr[str], PropertyInfo(alias="filter[scope_id]")]
     """Restrict results to assignments scoped to this target ID (e.g.
 
     a zone ID). Repeatable, max 100; values are OR'd. Unscoped assignments never

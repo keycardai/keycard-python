@@ -91,7 +91,7 @@ class TestGroups:
         group = client.zones.groups.retrieve(
             group_id="groupId",
             zone_id="zoneId",
-            expand="member_count",
+            expand=["member_count"],
         )
         assert_matches_type(Group, group, path=["response"])
 
@@ -216,13 +216,13 @@ class TestGroups:
             zone_id="zoneId",
             after="x",
             before="x",
-            expand="total_count",
-            filter_external_issuer="string",
+            expand=["total_count"],
+            filter_external_issuer=["string"],
             filter_external=True,
-            filter_id="string",
-            filter_identifier="string",
+            filter_id=["string"],
+            filter_identifier=["string"],
             limit=1,
-            query="x",
+            query=["x"],
             sort="-identifier,\t\r\r \tidentifier,\n\t\ncreated_at",
         )
         assert_matches_type(GroupListResponse, group, path=["response"])
@@ -390,7 +390,7 @@ class TestAsyncGroups:
         group = await async_client.zones.groups.retrieve(
             group_id="groupId",
             zone_id="zoneId",
-            expand="member_count",
+            expand=["member_count"],
         )
         assert_matches_type(Group, group, path=["response"])
 
@@ -515,13 +515,13 @@ class TestAsyncGroups:
             zone_id="zoneId",
             after="x",
             before="x",
-            expand="total_count",
-            filter_external_issuer="string",
+            expand=["total_count"],
+            filter_external_issuer=["string"],
             filter_external=True,
-            filter_id="string",
-            filter_identifier="string",
+            filter_id=["string"],
+            filter_identifier=["string"],
             limit=1,
-            query="x",
+            query=["x"],
             sort="-identifier,\t\r\r \tidentifier,\n\t\ncreated_at",
         )
         assert_matches_type(GroupListResponse, group, path=["response"])

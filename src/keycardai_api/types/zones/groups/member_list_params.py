@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from typing import List, Union
+from typing import List
 from typing_extensions import Literal, Required, Annotated, TypedDict
 
 from ...._types import SequenceNotStr
@@ -20,18 +20,13 @@ class MemberListParams(TypedDict, total=False):
     before: str
     """Cursor for backward pagination"""
 
-    expand: Annotated[
-        Union[Literal["total_count", "user"], List[Literal["total_count", "user"]]], PropertyInfo(alias="expand[]")
-    ]
+    expand: List[Literal["total_count", "user"]]
 
-    filter_id: Annotated[Union[str, SequenceNotStr[str]], PropertyInfo(alias="filter[id]")]
-    """Restrict results to the member with this user ID.
-
-    Repeatable, max 100. Mutually exclusive with after/before.
-    """
+    filter_id: Annotated[SequenceNotStr[str], PropertyInfo(alias="filter[id]")]
+    """Filter by up to 100 user IDs, without cursors."""
 
     limit: int
     """Maximum number of items to return"""
 
-    query: Annotated[Union[str, SequenceNotStr[str]], PropertyInfo(alias="query[]")]
+    query: SequenceNotStr[str]
     """Search members by their user's email or `subject` (substring match)"""

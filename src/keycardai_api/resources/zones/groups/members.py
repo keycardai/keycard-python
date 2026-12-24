@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from typing import List, Union
+from typing import List
 from typing_extensions import Literal
 
 import httpx
@@ -26,6 +26,10 @@ __all__ = ["MembersResource", "AsyncMembersResource"]
 
 
 class MembersResource(SyncAPIResource):
+    """
+    Manage groups, memberships, and group role assignments in zones and organizations.
+    """
+
     @cached_property
     def with_raw_response(self) -> MembersResourceWithRawResponse:
         """
@@ -52,10 +56,10 @@ class MembersResource(SyncAPIResource):
         zone_id: str,
         after: str | Omit = omit,
         before: str | Omit = omit,
-        expand: Union[Literal["total_count", "user"], List[Literal["total_count", "user"]]] | Omit = omit,
-        filter_id: Union[str, SequenceNotStr[str]] | Omit = omit,
+        expand: List[Literal["total_count", "user"]] | Omit = omit,
+        filter_id: SequenceNotStr[str] | Omit = omit,
         limit: int | Omit = omit,
-        query: Union[str, SequenceNotStr[str]] | Omit = omit,
+        query: SequenceNotStr[str] | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
@@ -81,8 +85,7 @@ class MembersResource(SyncAPIResource):
 
           before: Cursor for backward pagination
 
-          filter_id: Restrict results to the member with this user ID. Repeatable, max 100. Mutually
-              exclusive with after/before.
+          filter_id: Filter by up to 100 user IDs, without cursors.
 
           limit: Maximum number of items to return
 
@@ -213,6 +216,10 @@ class MembersResource(SyncAPIResource):
 
 
 class AsyncMembersResource(AsyncAPIResource):
+    """
+    Manage groups, memberships, and group role assignments in zones and organizations.
+    """
+
     @cached_property
     def with_raw_response(self) -> AsyncMembersResourceWithRawResponse:
         """
@@ -239,10 +246,10 @@ class AsyncMembersResource(AsyncAPIResource):
         zone_id: str,
         after: str | Omit = omit,
         before: str | Omit = omit,
-        expand: Union[Literal["total_count", "user"], List[Literal["total_count", "user"]]] | Omit = omit,
-        filter_id: Union[str, SequenceNotStr[str]] | Omit = omit,
+        expand: List[Literal["total_count", "user"]] | Omit = omit,
+        filter_id: SequenceNotStr[str] | Omit = omit,
         limit: int | Omit = omit,
-        query: Union[str, SequenceNotStr[str]] | Omit = omit,
+        query: SequenceNotStr[str] | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
@@ -268,8 +275,7 @@ class AsyncMembersResource(AsyncAPIResource):
 
           before: Cursor for backward pagination
 
-          filter_id: Restrict results to the member with this user ID. Repeatable, max 100. Mutually
-              exclusive with after/before.
+          filter_id: Filter by up to 100 user IDs, without cursors.
 
           limit: Maximum number of items to return
 

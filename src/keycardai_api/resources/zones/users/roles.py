@@ -19,8 +19,8 @@ from ...._response import (
 )
 from ...._base_client import make_request_options
 from ....types.zones.users import role_list_params, role_assign_params, role_revoke_params
+from ....types.zones.users.role_assignment import RoleAssignment
 from ....types.zones.users.role_list_response import RoleListResponse
-from ....types.zones.users.role_assign_response import RoleAssignResponse
 
 __all__ = ["RolesResource", "AsyncRolesResource"]
 
@@ -125,7 +125,7 @@ class RolesResource(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
-    ) -> RoleAssignResponse:
+    ) -> RoleAssignment:
         """Assigns a role to the user.
 
         Provide exactly one of role_id or role_identifier;
@@ -136,10 +136,24 @@ class RolesResource(SyncAPIResource):
         zone in the same organization.
 
         Args:
+          owner_type: Owner type of the role to assign. Required with role_identifier (an identifier
+              is unique only per owner type); must be omitted with role_id.
+
+          role_id: ID of the role to assign. Provide exactly one of role_id or role_identifier;
+              owner_type must be omitted when role_id is used.
+
           role_identifier: Role identifier: a lowercase slug (letters and digits separated by single
               hyphens or underscores), unique per owner type within a zone. Role identifiers
               surface in policy evaluation, so the slug restriction keeps them unambiguous in
               policy text.
+
+          scope_id: The ID of the resource to scope the grant to. Provide together with scope_type,
+              or omit both for an unscoped assignment. When scope_type is `zone`, this must
+              reference a different zone in the same organization.
+
+          scope_type: The kind of resource to scope the grant to (e.g. `zone`). Provide together with
+              scope_id, or omit both for an unscoped assignment (applies to the owning zone
+              itself). Only platform roles on the org zone may carry a scope.
 
           extra_headers: Send extra headers
 
@@ -168,7 +182,7 @@ class RolesResource(SyncAPIResource):
             options=make_request_options(
                 extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
             ),
-            cast_to=RoleAssignResponse,
+            cast_to=RoleAssignment,
         )
 
     def revoke(
@@ -328,7 +342,7 @@ class AsyncRolesResource(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
-    ) -> RoleAssignResponse:
+    ) -> RoleAssignment:
         """Assigns a role to the user.
 
         Provide exactly one of role_id or role_identifier;
@@ -339,10 +353,24 @@ class AsyncRolesResource(AsyncAPIResource):
         zone in the same organization.
 
         Args:
+          owner_type: Owner type of the role to assign. Required with role_identifier (an identifier
+              is unique only per owner type); must be omitted with role_id.
+
+          role_id: ID of the role to assign. Provide exactly one of role_id or role_identifier;
+              owner_type must be omitted when role_id is used.
+
           role_identifier: Role identifier: a lowercase slug (letters and digits separated by single
               hyphens or underscores), unique per owner type within a zone. Role identifiers
               surface in policy evaluation, so the slug restriction keeps them unambiguous in
               policy text.
+
+          scope_id: The ID of the resource to scope the grant to. Provide together with scope_type,
+              or omit both for an unscoped assignment. When scope_type is `zone`, this must
+              reference a different zone in the same organization.
+
+          scope_type: The kind of resource to scope the grant to (e.g. `zone`). Provide together with
+              scope_id, or omit both for an unscoped assignment (applies to the owning zone
+              itself). Only platform roles on the org zone may carry a scope.
 
           extra_headers: Send extra headers
 
@@ -371,7 +399,7 @@ class AsyncRolesResource(AsyncAPIResource):
             options=make_request_options(
                 extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
             ),
-            cast_to=RoleAssignResponse,
+            cast_to=RoleAssignment,
         )
 
     async def revoke(

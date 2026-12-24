@@ -206,6 +206,9 @@ class ZonesResource(SyncAPIResource):
 
     @cached_property
     def groups(self) -> GroupsResource:
+        """
+        Manage groups, memberships, and group role assignments in zones and organizations.
+        """
         return GroupsResource(self._client)
 
     @cached_property
@@ -609,6 +612,9 @@ class AsyncZonesResource(AsyncAPIResource):
 
     @cached_property
     def groups(self) -> AsyncGroupsResource:
+        """
+        Manage groups, memberships, and group role assignments in zones and organizations.
+        """
         return AsyncGroupsResource(self._client)
 
     @cached_property
@@ -1031,6 +1037,9 @@ class ZonesResourceWithRawResponse:
 
     @cached_property
     def groups(self) -> GroupsResourceWithRawResponse:
+        """
+        Manage groups, memberships, and group role assignments in zones and organizations.
+        """
         return GroupsResourceWithRawResponse(self._zones.groups)
 
     @cached_property
@@ -1148,6 +1157,9 @@ class AsyncZonesResourceWithRawResponse:
 
     @cached_property
     def groups(self) -> AsyncGroupsResourceWithRawResponse:
+        """
+        Manage groups, memberships, and group role assignments in zones and organizations.
+        """
         return AsyncGroupsResourceWithRawResponse(self._zones.groups)
 
     @cached_property
@@ -1265,6 +1277,9 @@ class ZonesResourceWithStreamingResponse:
 
     @cached_property
     def groups(self) -> GroupsResourceWithStreamingResponse:
+        """
+        Manage groups, memberships, and group role assignments in zones and organizations.
+        """
         return GroupsResourceWithStreamingResponse(self._zones.groups)
 
     @cached_property
@@ -1382,6 +1397,9 @@ class AsyncZonesResourceWithStreamingResponse:
 
     @cached_property
     def groups(self) -> AsyncGroupsResourceWithStreamingResponse:
+        """
+        Manage groups, memberships, and group role assignments in zones and organizations.
+        """
         return AsyncGroupsResourceWithStreamingResponse(self._zones.groups)
 
     @cached_property

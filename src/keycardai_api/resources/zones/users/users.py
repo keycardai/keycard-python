@@ -27,9 +27,8 @@ from ...._response import (
 )
 from ....types.zones import user_list_params, user_update_params, user_retrieve_params
 from ...._base_client import make_request_options
+from ....types.zones.user import User
 from ....types.zones.user_list_response import UserListResponse
-from ....types.zones.user_update_response import UserUpdateResponse
-from ....types.zones.user_retrieve_response import UserRetrieveResponse
 
 __all__ = ["UsersResource", "AsyncUsersResource"]
 
@@ -72,7 +71,7 @@ class UsersResource(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
-    ) -> UserRetrieveResponse:
+    ) -> User:
         """Returns details of a specific user by user ID.
 
         Use `expand[]=role-assignments`
@@ -112,7 +111,7 @@ class UsersResource(SyncAPIResource):
                     user_retrieve_params.UserRetrieveParams,
                 ),
             ),
-            cast_to=UserRetrieveResponse,
+            cast_to=User,
         )
 
     def update(
@@ -128,7 +127,7 @@ class UsersResource(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
-    ) -> UserUpdateResponse:
+    ) -> User:
         """
         Update a user
 
@@ -162,7 +161,7 @@ class UsersResource(SyncAPIResource):
             options=make_request_options(
                 extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
             ),
-            cast_to=UserUpdateResponse,
+            cast_to=User,
         )
 
     def list(
@@ -361,7 +360,7 @@ class AsyncUsersResource(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
-    ) -> UserRetrieveResponse:
+    ) -> User:
         """Returns details of a specific user by user ID.
 
         Use `expand[]=role-assignments`
@@ -401,7 +400,7 @@ class AsyncUsersResource(AsyncAPIResource):
                     user_retrieve_params.UserRetrieveParams,
                 ),
             ),
-            cast_to=UserRetrieveResponse,
+            cast_to=User,
         )
 
     async def update(
@@ -417,7 +416,7 @@ class AsyncUsersResource(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
-    ) -> UserUpdateResponse:
+    ) -> User:
         """
         Update a user
 
@@ -451,7 +450,7 @@ class AsyncUsersResource(AsyncAPIResource):
             options=make_request_options(
                 extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
             ),
-            cast_to=UserUpdateResponse,
+            cast_to=User,
         )
 
     async def list(
