@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from typing import List, Union
+from typing import List
 from typing_extensions import Literal
 
 import httpx
@@ -42,12 +42,22 @@ __all__ = ["GroupsResource", "AsyncGroupsResource"]
 
 
 class GroupsResource(SyncAPIResource):
+    """
+    Manage groups, memberships, and group role assignments in zones and organizations.
+    """
+
     @cached_property
     def members(self) -> MembersResource:
+        """
+        Manage groups, memberships, and group role assignments in zones and organizations.
+        """
         return MembersResource(self._client)
 
     @cached_property
     def roles(self) -> RolesResource:
+        """
+        Manage groups, memberships, and group role assignments in zones and organizations.
+        """
         return RolesResource(self._client)
 
     @cached_property
@@ -123,7 +133,7 @@ class GroupsResource(SyncAPIResource):
         group_id: str,
         *,
         zone_id: str,
-        expand: Union[Literal["member_count", "roles"], List[Literal["member_count", "roles"]]] | Omit = omit,
+        expand: List[Literal["member_count", "roles"]] | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
@@ -219,16 +229,13 @@ class GroupsResource(SyncAPIResource):
         *,
         after: str | Omit = omit,
         before: str | Omit = omit,
-        expand: Union[
-            Literal["total_count", "member_count", "roles"], List[Literal["total_count", "member_count", "roles"]]
-        ]
-        | Omit = omit,
-        filter_external_issuer: Union[str, SequenceNotStr[str]] | Omit = omit,
+        expand: List[Literal["total_count", "member_count", "roles"]] | Omit = omit,
+        filter_external_issuer: SequenceNotStr[str] | Omit = omit,
         filter_external: bool | Omit = omit,
-        filter_id: Union[str, SequenceNotStr[str]] | Omit = omit,
-        filter_identifier: Union[str, SequenceNotStr[str]] | Omit = omit,
+        filter_id: SequenceNotStr[str] | Omit = omit,
+        filter_identifier: SequenceNotStr[str] | Omit = omit,
         limit: int | Omit = omit,
-        query: Union[str, SequenceNotStr[str]] | Omit = omit,
+        query: SequenceNotStr[str] | Omit = omit,
         sort: str | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
@@ -359,12 +366,22 @@ class GroupsResource(SyncAPIResource):
 
 
 class AsyncGroupsResource(AsyncAPIResource):
+    """
+    Manage groups, memberships, and group role assignments in zones and organizations.
+    """
+
     @cached_property
     def members(self) -> AsyncMembersResource:
+        """
+        Manage groups, memberships, and group role assignments in zones and organizations.
+        """
         return AsyncMembersResource(self._client)
 
     @cached_property
     def roles(self) -> AsyncRolesResource:
+        """
+        Manage groups, memberships, and group role assignments in zones and organizations.
+        """
         return AsyncRolesResource(self._client)
 
     @cached_property
@@ -440,7 +457,7 @@ class AsyncGroupsResource(AsyncAPIResource):
         group_id: str,
         *,
         zone_id: str,
-        expand: Union[Literal["member_count", "roles"], List[Literal["member_count", "roles"]]] | Omit = omit,
+        expand: List[Literal["member_count", "roles"]] | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
@@ -536,16 +553,13 @@ class AsyncGroupsResource(AsyncAPIResource):
         *,
         after: str | Omit = omit,
         before: str | Omit = omit,
-        expand: Union[
-            Literal["total_count", "member_count", "roles"], List[Literal["total_count", "member_count", "roles"]]
-        ]
-        | Omit = omit,
-        filter_external_issuer: Union[str, SequenceNotStr[str]] | Omit = omit,
+        expand: List[Literal["total_count", "member_count", "roles"]] | Omit = omit,
+        filter_external_issuer: SequenceNotStr[str] | Omit = omit,
         filter_external: bool | Omit = omit,
-        filter_id: Union[str, SequenceNotStr[str]] | Omit = omit,
-        filter_identifier: Union[str, SequenceNotStr[str]] | Omit = omit,
+        filter_id: SequenceNotStr[str] | Omit = omit,
+        filter_identifier: SequenceNotStr[str] | Omit = omit,
         limit: int | Omit = omit,
-        query: Union[str, SequenceNotStr[str]] | Omit = omit,
+        query: SequenceNotStr[str] | Omit = omit,
         sort: str | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
@@ -697,10 +711,16 @@ class GroupsResourceWithRawResponse:
 
     @cached_property
     def members(self) -> MembersResourceWithRawResponse:
+        """
+        Manage groups, memberships, and group role assignments in zones and organizations.
+        """
         return MembersResourceWithRawResponse(self._groups.members)
 
     @cached_property
     def roles(self) -> RolesResourceWithRawResponse:
+        """
+        Manage groups, memberships, and group role assignments in zones and organizations.
+        """
         return RolesResourceWithRawResponse(self._groups.roles)
 
 
@@ -726,10 +746,16 @@ class AsyncGroupsResourceWithRawResponse:
 
     @cached_property
     def members(self) -> AsyncMembersResourceWithRawResponse:
+        """
+        Manage groups, memberships, and group role assignments in zones and organizations.
+        """
         return AsyncMembersResourceWithRawResponse(self._groups.members)
 
     @cached_property
     def roles(self) -> AsyncRolesResourceWithRawResponse:
+        """
+        Manage groups, memberships, and group role assignments in zones and organizations.
+        """
         return AsyncRolesResourceWithRawResponse(self._groups.roles)
 
 
@@ -755,10 +781,16 @@ class GroupsResourceWithStreamingResponse:
 
     @cached_property
     def members(self) -> MembersResourceWithStreamingResponse:
+        """
+        Manage groups, memberships, and group role assignments in zones and organizations.
+        """
         return MembersResourceWithStreamingResponse(self._groups.members)
 
     @cached_property
     def roles(self) -> RolesResourceWithStreamingResponse:
+        """
+        Manage groups, memberships, and group role assignments in zones and organizations.
+        """
         return RolesResourceWithStreamingResponse(self._groups.roles)
 
 
@@ -784,8 +816,14 @@ class AsyncGroupsResourceWithStreamingResponse:
 
     @cached_property
     def members(self) -> AsyncMembersResourceWithStreamingResponse:
+        """
+        Manage groups, memberships, and group role assignments in zones and organizations.
+        """
         return AsyncMembersResourceWithStreamingResponse(self._groups.members)
 
     @cached_property
     def roles(self) -> AsyncRolesResourceWithStreamingResponse:
+        """
+        Manage groups, memberships, and group role assignments in zones and organizations.
+        """
         return AsyncRolesResourceWithStreamingResponse(self._groups.roles)

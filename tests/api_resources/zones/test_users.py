@@ -32,7 +32,7 @@ class TestUsers:
         user = client.zones.users.retrieve(
             id="id",
             zone_id="zoneId",
-            expand="role-assignments",
+            expand=["role-assignments"],
             role_source="user",
         )
         assert_matches_type(User, user, path=["response"])
@@ -156,21 +156,23 @@ class TestUsers:
     def test_method_list_with_all_params(self, client: KeycardAPI) -> None:
         user = client.zones.users.list(
             zone_id="zoneId",
-            after="x",
-            before="x",
-            expand="total_count",
-            filter_email="dev@stainless.com",
+            after="after",
+            before="before",
+            expand=["total_count"],
+            filter_email=["dev@stainless.com"],
             filter_external=True,
-            filter_groups="string",
-            filter_id="string",
-            filter_identifier="string",
-            filter_issuer="string",
-            filter_role="string",
-            filter_subject="string",
+            filter_groups=["string"],
+            filter_id=["string"],
+            filter_identifier=["string"],
+            filter_issuer=["string"],
+            filter_role_scope="unscoped",
+            filter_role=["string"],
+            filter_role_ne=["string"],
+            filter_subject=["string"],
             limit=1,
-            query="x",
-            query_email="x",
-            query_subject="x",
+            query=["x"],
+            query_email=["x"],
+            query_subject=["x"],
             role_source="user",
             sort="-authenticated_at,\t\r\r \tauthenticated_at,\n\t\ncreated_at",
         )
@@ -283,7 +285,7 @@ class TestAsyncUsers:
         user = await async_client.zones.users.retrieve(
             id="id",
             zone_id="zoneId",
-            expand="role-assignments",
+            expand=["role-assignments"],
             role_source="user",
         )
         assert_matches_type(User, user, path=["response"])
@@ -407,21 +409,23 @@ class TestAsyncUsers:
     async def test_method_list_with_all_params(self, async_client: AsyncKeycardAPI) -> None:
         user = await async_client.zones.users.list(
             zone_id="zoneId",
-            after="x",
-            before="x",
-            expand="total_count",
-            filter_email="dev@stainless.com",
+            after="after",
+            before="before",
+            expand=["total_count"],
+            filter_email=["dev@stainless.com"],
             filter_external=True,
-            filter_groups="string",
-            filter_id="string",
-            filter_identifier="string",
-            filter_issuer="string",
-            filter_role="string",
-            filter_subject="string",
+            filter_groups=["string"],
+            filter_id=["string"],
+            filter_identifier=["string"],
+            filter_issuer=["string"],
+            filter_role_scope="unscoped",
+            filter_role=["string"],
+            filter_role_ne=["string"],
+            filter_subject=["string"],
             limit=1,
-            query="x",
-            query_email="x",
-            query_subject="x",
+            query=["x"],
+            query_email=["x"],
+            query_subject=["x"],
             role_source="user",
             sort="-authenticated_at,\t\r\r \tauthenticated_at,\n\t\ncreated_at",
         )

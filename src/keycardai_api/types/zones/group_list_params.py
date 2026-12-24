@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from typing import List, Union
+from typing import List
 from typing_extensions import Literal, Annotated, TypedDict
 
 from ..._types import SequenceNotStr
@@ -18,12 +18,9 @@ class GroupListParams(TypedDict, total=False):
     before: str
     """Cursor for backward pagination"""
 
-    expand: Annotated[
-        Union[Literal["total_count", "member_count", "roles"], List[Literal["total_count", "member_count", "roles"]]],
-        PropertyInfo(alias="expand[]"),
-    ]
+    expand: List[Literal["total_count", "member_count", "roles"]]
 
-    filter_external_issuer: Annotated[Union[str, SequenceNotStr[str]], PropertyInfo(alias="filter[external_issuer]")]
+    filter_external_issuer: Annotated[SequenceNotStr[str], PropertyInfo(alias="filter[external_issuer]")]
     """
     Filter by exact `external_issuer`: the issuer of the external directory the
     group was synced from. Groups managed in Keycard have no `external_issuer` and
@@ -36,19 +33,19 @@ class GroupListParams(TypedDict, total=False):
     synced from an external directory. Omit to list both.
     """
 
-    filter_id: Annotated[Union[str, SequenceNotStr[str]], PropertyInfo(alias="filter[id]")]
+    filter_id: Annotated[SequenceNotStr[str], PropertyInfo(alias="filter[id]")]
     """Restrict results to groups with this ID.
 
     Repeatable, max 100. Mutually exclusive with after/before.
     """
 
-    filter_identifier: Annotated[Union[str, SequenceNotStr[str]], PropertyInfo(alias="filter[identifier]")]
+    filter_identifier: Annotated[SequenceNotStr[str], PropertyInfo(alias="filter[identifier]")]
     """Filter by exact group identifier"""
 
     limit: int
     """Maximum number of items to return"""
 
-    query: Annotated[Union[str, SequenceNotStr[str]], PropertyInfo(alias="query[]")]
+    query: SequenceNotStr[str]
     """Search across name and identifier (substring match)"""
 
     sort: str

@@ -34,10 +34,10 @@ class TestMembers:
             zone_id="zoneId",
             after="x",
             before="x",
-            expand="total_count",
-            filter_id="string",
+            expand=["total_count"],
+            filter_id=["string"],
             limit=1,
-            query="x",
+            query=["x"],
         )
         assert_matches_type(MemberListResponse, member, path=["response"])
 
@@ -228,10 +228,10 @@ class TestAsyncMembers:
             zone_id="zoneId",
             after="x",
             before="x",
-            expand="total_count",
-            filter_id="string",
+            expand=["total_count"],
+            filter_id=["string"],
             limit=1,
-            query="x",
+            query=["x"],
         )
         assert_matches_type(MemberListResponse, member, path=["response"])
 
